@@ -71,6 +71,13 @@ The posts named `sample-*` are placeholders, marked on the page by
 | Fonts                          | `astro.config.ts`            |
 | About page                     | `src/content/pages/about.md` |
 
+## Checks and CI/CD
+
+Run `pnpm check` (lint, formatting, type check and build) before you push.
+There are no CI workflows in this repository. Once the Git repository is
+connected to Vercel, every push is built there: the production branch goes live,
+other branches get a preview. A type or build error fails the deployment.
+
 ## Deploy on Vercel
 
 1. Push this repository to a Git provider.
