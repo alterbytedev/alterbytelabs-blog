@@ -66,15 +66,28 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  // Downloaded at build time and served from this site: visitors never
+  // contact Google. "truetype" is what the social image generator reads.
   fonts: [
     {
-      name: "Google Sans Code",
-      cssVariable: "--font-google-sans-code",
+      name: "Inter",
+      cssVariable: "--font-inter",
+      provider: fontProviders.google(),
+      fallbacks: ["system-ui", "sans-serif"],
+      weights: [400, 500, 600, 700],
+      styles: ["normal", "italic"],
+      subsets: ["latin", "latin-ext"],
+      formats: ["woff2", "ttf"],
+    },
+    {
+      name: "IBM Plex Mono",
+      cssVariable: "--font-plex-mono",
       provider: fontProviders.google(),
       fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
-      styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
+      weights: [400, 500, 600],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
+      formats: ["woff2"],
     },
   ],
   env: {

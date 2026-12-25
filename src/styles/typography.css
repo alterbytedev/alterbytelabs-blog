@@ -4,6 +4,8 @@
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
     @apply prose;
+    font-size: 1.125rem;
+    line-height: 1.7;
 
     h1,
     h2,
@@ -11,10 +13,6 @@
     h4,
     th {
       @apply text-foreground mb-3;
-    }
-
-    h3 {
-      @apply italic;
     }
 
     p,
@@ -28,7 +26,7 @@
     }
 
     a {
-      @apply text-foreground hover:text-accent wrap-break-word decoration-dashed underline-offset-4 focus-visible:no-underline;
+      @apply text-foreground decoration-accent hover:text-accent wrap-break-word underline-offset-4 focus-visible:no-underline;
     }
 
     ul {
@@ -114,6 +112,7 @@
     }
 
     pre {
+      font-size: 0.9375rem;
       @apply focus-visible:outline-accent focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-dashed;
     }
   }
