@@ -31,11 +31,16 @@ pubDatetime: 2026-12-25T09:00:00Z
 category: networking # networking, security or automation
 tags: [vlan]
 # Optional:
-hero: ./_assets/my-hero.svg
+coverText: "VLANS" # drawn on the cover, 18 characters at most
+hero: ./_assets/my-hero.svg # your own cover instead of the drawn one
 heroAlt: "What the image shows."
 draft: false
 ---
 ```
+
+Without a `hero`, the cover is drawn at build time by `Cover.astro`: colour and
+pattern follow the category, and `coverText` (letters, digits, spaces and
+hyphens) appears in dots.
 
 A post dated in the future is not published until a build on or after that day.
 
@@ -47,6 +52,8 @@ import Figure from "@/components/mdx/Figure.astro";
 import diagram from "./_assets/diagram.svg";
 
 <PullQuote cite="Who said it">A sentence worth repeating.</PullQuote>
+
+<PullQuote size="medium">A quote that stays inside the column.</PullQuote>
 
 <Figure src={diagram} alt="Describe the image." caption="Figure 1. Caption." />
 ```
@@ -66,6 +73,7 @@ The posts named `sample-*` are placeholders, marked on the page by
 | Site name, description, author | `astro-paper.config.ts`      |
 | Share links, social links      | `astro-paper.config.ts`      |
 | Topics                         | `src/content.config.ts`      |
+| Cover colours and patterns     | `src/components/Cover.astro` |
 | Colours                        | `src/styles/theme.css`       |
 | Column width                   | `src/styles/global.css`      |
 | Fonts                          | `astro.config.ts`            |
