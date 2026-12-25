@@ -32,7 +32,7 @@
 
 /* Small black label with white uppercase mono text (category, Share). */
 @utility tag-label {
-  @apply inline-block border border-transparent bg-black px-2 py-1 font-mono text-xs leading-none font-medium tracking-widest text-white uppercase dark:border-border;
+  @apply dark:border-border inline-block border border-transparent bg-black px-2 py-1 font-mono text-xs leading-none font-medium tracking-widest text-white uppercase;
 }
 
 @utility active-nav {

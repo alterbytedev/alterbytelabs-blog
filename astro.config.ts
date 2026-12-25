@@ -76,7 +76,7 @@ export default defineConfig({
       fallbacks: ["system-ui", "sans-serif"],
       weights: [400, 500, 600, 700],
       styles: ["normal", "italic"],
-      subsets: ["latin", "latin-ext"],
+      subsets: ["latin"],
       formats: ["woff2", "ttf"],
     },
     {
@@ -86,7 +86,7 @@ export default defineConfig({
       fallbacks: ["monospace"],
       weights: [400, 500, 600],
       styles: ["normal"],
-      subsets: ["latin", "latin-ext"],
+      subsets: ["latin"],
       formats: ["woff2"],
     },
   ],

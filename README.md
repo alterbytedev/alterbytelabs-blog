@@ -61,15 +61,15 @@ The posts named `sample-*` are placeholders, marked on the page by
 
 ## Change the site
 
-| What                            | Where                    |
-| ------------------------------- | ------------------------ |
-| Site name, description, author  | `astro-paper.config.ts`  |
-| Share links, social links       | `astro-paper.config.ts`  |
-| Topics                          | `src/content.config.ts`  |
-| Colours                         | `src/styles/theme.css`   |
-| Column width                    | `src/styles/global.css`  |
-| Fonts                           | `astro.config.ts`        |
-| About page                      | `src/content/pages/about.md` |
+| What                           | Where                        |
+| ------------------------------ | ---------------------------- |
+| Site name, description, author | `astro-paper.config.ts`      |
+| Share links, social links      | `astro-paper.config.ts`      |
+| Topics                         | `src/content.config.ts`      |
+| Colours                        | `src/styles/theme.css`       |
+| Column width                   | `src/styles/global.css`      |
+| Fonts                          | `astro.config.ts`            |
+| About page                     | `src/content/pages/about.md` |
 
 ## Deploy on Vercel
 
