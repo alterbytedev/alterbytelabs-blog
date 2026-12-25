@@ -1,0 +1,73 @@
+---
+title: "Segmenting a small network, one rule at a time"
+description: "A sample article: split a flat network into three segments, then allow only the traffic you can name."
+pubDatetime: 2026-12-24T09:00:00Z
+category: networking
+tags: [vlan, firewall]
+hero: ./_assets/segment-hero.svg
+heroAlt: "The word SEGMENT in white dots on a blue grid, between two rows of linked nodes."
+sample: true
+---
+
+import PullQuote from "@/components/mdx/PullQuote.astro";
+import Figure from "@/components/mdx/Figure.astro";
+import diagram from "./_assets/segments-diagram.svg";
+
+A flat network is easy to build and hard to reason about. Every device can reach
+every other device, so a single weak one puts the rest within reach. This sample
+walks through a small, repeatable way to split it up.
+
+## Start with three segments
+
+Three segments are enough for most homes and small offices. Put the machines you
+manage in one, visitors in another, and everything that rarely gets updates in
+the third.
+
+<Figure
+  src={diagram}
+  alt="A router connected to three segments named trusted, guest and devices."
+  caption="Figure 1. One router, three segments."
+/>
+
+<PullQuote cite="The rule this sample follows">
+  Deny by default, then allow only the traffic you can name.
+</PullQuote>
+
+## Write down what may talk
+
+Decide the rules in a table before touching any equipment. A missing row means
+the traffic is blocked.
+
+| From    | To       | Allowed       |
+| ------- | -------- | ------------- |
+| trusted | internet | yes           |
+| trusted | devices  | yes           |
+| guest   | internet | yes           |
+| devices | internet | updates only  |
+| guest   | trusted  | no            |
+
+## Turn the table into rules
+
+This nftables example uses made-up interface names. Adapt it and test it on a
+spare machine before you rely on it.
+
+```bash file="rules.nft"
+table inet filter {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+
+    ct state established,related accept
+    iifname "trusted" oifname { "wan", "devices" } accept
+    iifname "guest" oifname "wan" accept
+    iifname "devices" oifname "wan" tcp dport { 80, 443 } accept
+  }
+}
+```
+
+The last rule limits the devices segment to web ports. That is a rough stand-in
+for "updates only", not a guarantee of it.
+
+## Check your work
+
+From a device in the guest segment, try to reach a machine in the trusted one.
+The attempt should time out. Repeat the test after every change.
