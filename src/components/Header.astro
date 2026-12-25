@@ -63,20 +63,26 @@ const t = useTranslations(locale);
 </header>
 
 <script>
-  // Blur the header once the page moves. On articles, the line under it also
-  // shows how much has been read.
+  // Blur the header once the page moves. The line under it shows how much of
+  // the article has been read, or of the whole page where there is no article.
   function updateHeader() {
     const header = document.getElementById("site-header");
     if (!header) return;
-    header.toggleAttribute("data-scrolled", window.scrollY > 8);
+    const scrolled = window.scrollY > 8;
+    header.toggleAttribute("data-scrolled", scrolled);
 
     const article = document.getElementById("article");
-    if (!article) return;
-    const { top, height } = article.getBoundingClientRect();
-    const read = (window.innerHeight - top) / height;
+    let read: number;
+    if (article) {
+      const { top, height } = article.getBoundingClientRect();
+      read = (window.innerHeight - top) / height;
+    } else {
+      const { scrollHeight } = document.documentElement;
+      read = window.scrollY / Math.max(1, scrollHeight - window.innerHeight);
+    }
     header.style.setProperty(
       "--read",
-      String(window.scrollY > 8 ? Math.min(1, Math.max(0, read)) : 0)
+      String(scrolled ? Math.min(1, Math.max(0, read)) : 0)
     );
   }
 
