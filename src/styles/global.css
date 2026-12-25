@@ -23,22 +23,62 @@
 }
 
 @utility max-w-app {
-  max-width: 44.5rem; /* 680px column plus the 1rem side padding */
+  max-width: 48.25rem; /* 740px column plus the 1rem side padding */
 }
 
 @utility app-layout {
   @apply max-w-app mx-auto w-full px-4;
 }
 
-/* Small black label with white uppercase mono text (category, Share). */
-@utility tag-label {
-  @apply dark:border-border inline-block border border-transparent bg-black px-2 py-1 font-mono text-xs leading-none font-medium tracking-widest text-white uppercase;
+/* Edge-to-edge areas: header, home page and footer. */
+@utility wide-layout {
+  @apply w-full px-4 sm:px-[30px];
 }
 
-@utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
+/* Small black label with white uppercase mono text (category, Share). */
+@utility tag-label {
+  @apply inline-block bg-black px-2 py-1 font-mono text-[10px] leading-[11px] tracking-wide whitespace-nowrap text-white uppercase;
+}
+
+@utility display-title {
+  @apply text-[28px] leading-[1.2] font-medium tracking-[-1px] sm:text-[42px];
+}
+
+@utility card-title {
+  @apply text-[21px] leading-[1.3] font-medium tracking-[-0.3px];
+}
+
+@utility card-summary {
+  @apply text-muted-foreground font-mono text-[13px] leading-[1.4];
 }
 
 :target {
-  scroll-margin-block: 1rem;
+  scroll-margin-block: 90px 1rem; /* clears the sticky header */
+}
+
+/* ===== Header: see-through, and blurred once the page is scrolled ===== */
+.site-header {
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition: backdrop-filter 0.3s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: linear-gradient(var(--foreground), var(--foreground)) 0 0 /
+      calc(var(--read, 0) * 100%) 100% no-repeat var(--border);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  &[data-scrolled] {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+
+    &::after {
+      opacity: 1;
+    }
+  }
 }

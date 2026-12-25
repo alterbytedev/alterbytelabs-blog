@@ -4,15 +4,32 @@
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
     @apply prose;
-    font-size: 1.125rem;
+    font-size: 17px;
     line-height: 1.7;
+
+    p {
+      margin-block: 24px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-block: 72px 24px;
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 500;
+      margin-block: 48px 16px;
+    }
 
     h1,
     h2,
     h3,
     h4,
     th {
-      @apply text-foreground mb-3;
+      @apply text-foreground;
     }
 
     p,
@@ -42,7 +59,7 @@
     }
 
     img {
-      @apply border-border mx-auto border;
+      @apply mx-auto;
     }
 
     img[role="button"] {
@@ -53,18 +70,21 @@
       }
     }
 
-    figcaption {
-      @apply opacity-75;
-    }
-
     table {
+      font-size: 14px;
+      line-height: 1.45;
+
       th,
       td {
-        @apply border-border border p-2;
+        @apply border-border border px-3.5 py-3;
+      }
+
+      thead {
+        @apply border-foreground border-b-3;
       }
 
       th {
-        @apply py-1.5;
+        @apply bg-foreground/4 font-medium;
       }
 
       th[align="center"],
@@ -112,7 +132,8 @@
     }
 
     pre {
-      font-size: 0.9375rem;
+      font-size: 14px;
+      border-radius: 0;
       @apply focus-visible:outline-accent focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-dashed;
     }
   }
