@@ -3,6 +3,7 @@ title: "Catch an expiring TLS certificate before your users do"
 description: "A sample article: read a certificate's expiry date with Python and fail loudly when it is close."
 pubDatetime: 2026-12-25T02:00:00Z
 category: security
+coverText: "EXPIRY"
 tags: [tls, python, monitoring]
 sample: true
 ---

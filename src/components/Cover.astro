@@ -1,0 +1,110 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { dotText } from "@/utils/dotText";
+
+type Props = {
+  post: CollectionEntry<"posts">;
+  /** Width divided by height. */
+  ratio?: number;
+  /** Set on the main image of a page so it loads first. */
+  priority?: boolean;
+};
+
+const { post, ratio = 2, priority = false } = Astro.props;
+const { hero, heroAlt, category, coverText = category } = post.data;
+
+const STYLES = {
+  networking: { background: "#2478e0", ink: "#fff" },
+  security: { background: "#000", ink: "#fff" },
+  automation: { background: "#ffc53d", ink: "#000" },
+};
+const { background, ink } = STYLES[category];
+
+const width = 740;
+const height = Math.round(width / ratio);
+const cx = width / 2;
+const cy = height / 2;
+const reach = height * 0.36;
+const n = (value: number) => Number(value.toFixed(1));
+
+const point = (index: number, count: number, radius: number) => {
+  const angle = (index / count) * Math.PI * 2 - Math.PI / 2;
+  return { x: cx + Math.cos(angle) * radius, y: cy + Math.sin(angle) * radius };
+};
+
+let grid = "";
+for (let x = (width % 37) / 2; x < width; x += 37)
+  grid += `M${n(x)} 0V${height}`;
+for (let y = (height % 37) / 2; y < height; y += 37)
+  grid += `M0 ${n(y)}H${width}`;
+
+// One line drawing per topic, with dots on its corners.
+let lines = "";
+let nodes: { x: number; y: number }[] = [];
+
+if (category === "networking") {
+  // A mesh: every node on the ring links to two distant ones.
+  nodes = Array.from({ length: 18 }, (_, i) => point(i, 18, reach));
+  nodes.forEach((from, i) => {
+    for (const hop of [5, 7]) {
+      const to = nodes[(i + hop) % nodes.length];
+      lines += `M${n(from.x)} ${n(from.y)}L${n(to.x)} ${n(to.y)}`;
+    }
+  });
+} else if (category === "security") {
+  // Layers: nested hexagons, each turned a little further.
+  for (let layer = 1; layer <= 9; layer++) {
+    const corners = Array.from({ length: 6 }, (_, i) =>
+      point(i + layer * 0.09, 6, (reach * 1.1 * layer) / 9)
+    );
+    lines += `M${corners.map(c => `${n(c.x)} ${n(c.y)}`).join("L")}Z`;
+    if (layer === 9) nodes = corners;
+  }
+} else {
+  // Repeating runs: the same wave, shifted a step each time.
+  for (let run = 0; run < 7; run++) {
+    const wave = Array.from({ length: 49 }, (_, i) => ({
+      x: (width * i) / 48,
+      y: cy + Math.sin(i / 3.8 + run * 0.35) * reach * (1 - run * 0.12),
+    }));
+    lines += `M${wave.map(p => `${n(p.x)} ${n(p.y)}`).join("L")}`;
+    if (run === 0) nodes = wave.filter((_, i) => i % 4 === 2);
+  }
+}
+
+const { dots, radius } = dotText(coverText, width, height);
+---
+
+{
+  hero ? (
+    <Image
+      src={hero}
+      alt={heroAlt}
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : "auto"}
+      class="w-full object-cover"
+      style={{ aspectRatio: ratio }}
+    />
+  ) : (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      class="block h-auto w-full"
+      aria-hidden="true"
+    >
+      <rect width={width} height={height} fill={background} />
+      <path d={grid} stroke={ink} stroke-opacity="0.1" />
+      <path d={lines} fill="none" stroke={ink} stroke-opacity="0.35" />
+      <g fill={ink}>
+        {nodes.map(({ x, y }) => (
+          <circle cx={n(x)} cy={n(y)} r="3.5" />
+        ))}
+      </g>
+      <g fill={ink} stroke={background} stroke-width="1.5" paint-order="stroke">
+        {dots.map(({ x, y }) => (
+          <circle cx={n(x)} cy={n(y)} r={n(radius)} />
+        ))}
+      </g>
+    </svg>
+  )
+}

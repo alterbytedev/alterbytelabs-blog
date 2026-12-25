@@ -3,6 +3,7 @@ title: "Scheduled jobs that leave a trail: systemd timers"
 description: "A sample article: run a nightly backup script with a systemd timer and read its logs in one place."
 pubDatetime: 2026-12-25T03:00:00Z
 category: automation
+coverText: "TIMERS"
 tags: [linux, systemd, backup]
 sample: true
 ---

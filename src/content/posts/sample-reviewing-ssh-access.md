@@ -3,6 +3,7 @@ title: "Reviewing who can sign in over SSH"
 description: "A sample post: a short checklist for finding SSH keys nobody remembers adding."
 pubDatetime: 2026-12-23T09:00:00Z
 category: security
+coverText: "SSH KEYS"
 tags: [ssh, access]
 sample: true
 ---

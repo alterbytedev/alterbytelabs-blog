@@ -19,6 +19,9 @@ const posts = defineCollection({
       draft: z.boolean().optional(),
       category: z.enum(TOPICS),
       tags: z.array(z.string()).default([]),
+      // Short text drawn on the generated cover. Defaults to the category.
+      coverText: z.string().max(18).optional(),
+      // Your own cover image, used instead of the generated one.
       hero: image().optional(),
       heroAlt: z.string().default(""),
       // Marks placeholder content with a visible notice.

@@ -3,6 +3,7 @@ title: "Is the port really open? Checking TCP services with Python"
 description: "A sample article: a small script that tells apart an open port, a refused connection and a silent drop."
 pubDatetime: 2026-12-25T01:00:00Z
 category: networking
+coverText: "OPEN PORT"
 tags: [tcp, python, troubleshooting]
 sample: true
 ---
