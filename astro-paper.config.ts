@@ -10,7 +10,7 @@ export default defineAstroPaperConfig({
     url: vercelHost ? `https://${vercelHost}/` : "http://localhost:4321/",
     title: "My Tech Notes",
     description: "Notes on networking, security and automation.",
-    author: "Your Name",
+    author: "Rama",
     lang: "en",
     timezone: "UTC",
     dir: "ltr",
