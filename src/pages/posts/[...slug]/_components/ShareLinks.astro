@@ -1,5 +1,9 @@
 ---
-import LinkButton from "@/components/LinkButton.astro";
+type Props = {
+  /** Which side of the label the links open on. */
+  open?: "before" | "after";
+};
+
 import { tplStr, useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -27,30 +31,39 @@ const items = await Promise.all(
     return { url, title, Icon };
   })
 );
+
+const { open = "before" } = Astro.props;
 ---
 
 {
   items.some(({ Icon }) => Icon) && (
-    <div class="flex items-center gap-2">
-      <span class="tag-label">{t.post.sharePostIntro}</span>
-      <ul class="flex items-center">
+    <details class="relative">
+      <summary class="tag-label block! cursor-pointer list-none dark:bg-white dark:text-black [&::-webkit-details-marker]:hidden">
+        {t.post.sharePostIntro}
+      </summary>
+      <ul
+        class:list={[
+          "absolute top-1/2 z-10 flex -translate-y-1/2",
+          open === "before" ? "end-full me-2" : "start-full ms-2",
+        ]}
+      >
         {items.map(({ url, title, Icon }) =>
           Icon ? (
             <li>
-              <LinkButton
+              <a
                 href={`${url}${encodeURIComponent(pageUrl.href)}`}
-                class="hover:text-accent flex size-9 items-center justify-center"
+                class="border-border bg-background hover:text-accent -ms-px flex size-8 items-center justify-center border"
                 title={title}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Icon class="size-5 fill-transparent stroke-current stroke-2" />
+                <Icon class="size-4 fill-transparent stroke-current stroke-2" />
                 <span class="sr-only">{title}</span>
-              </LinkButton>
+              </a>
             </li>
           ) : null
         )}
       </ul>
-    </div>
+    </details>
   )
 }

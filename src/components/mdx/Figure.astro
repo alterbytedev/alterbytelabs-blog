@@ -11,9 +11,9 @@ type Props = {
 const { src, alt, caption } = Astro.props;
 ---
 
-<figure class="my-10">
+<figure class="my-8">
   <Image src={src} alt={alt} class="my-0! h-auto w-full" />
-  <figcaption class="text-muted-foreground! mt-3 font-mono text-sm!">
+  <figcaption class="text-foreground! mt-3! font-mono text-xs!">
     {caption}
   </figcaption>
 </figure>

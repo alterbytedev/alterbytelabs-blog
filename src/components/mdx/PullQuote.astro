@@ -1,19 +1,33 @@
 ---
 type Props = {
+  /** "large" is wider than the text column, "medium" stays inside it. */
+  size?: "large" | "medium";
   /** Who said it. Optional. */
   cite?: string;
 };
 
-const { cite } = Astro.props;
+const { size = "large", cite } = Astro.props;
 ---
 
-<figure class="not-prose border-accent my-12 border-s-4 ps-6">
-  <blockquote class="text-2xl leading-snug font-semibold sm:text-3xl">
+<figure
+  class:list={[
+    "not-prose border-foreground my-18 border-y py-12",
+    { "lg:-mx-[70px]": size === "large" },
+  ]}
+>
+  <blockquote
+    class:list={[
+      "font-medium text-balance opacity-100!",
+      size === "large"
+        ? "text-[40px] leading-none tracking-[-0.055em] sm:text-[78px] sm:leading-[0.98]"
+        : "text-[28px] leading-[1.15] tracking-[-0.04em] sm:text-[39px]",
+    ]}
+  >
     <slot />
   </blockquote>
   {
     cite && (
-      <figcaption class="text-muted-foreground mt-3 font-mono text-sm">
+      <figcaption class="text-muted-foreground mt-6 font-mono text-xs">
         {cite}
       </figcaption>
     )

@@ -14,33 +14,37 @@ const { posts } = Astro.props;
   posts.length > 0 && (
     <section
       aria-labelledby="next-stop"
-      class="border-border mt-16 border-t pt-10"
+      class="mx-auto w-full max-w-[948px] px-4 pt-28"
     >
-      <h2 id="next-stop" class="text-2xl font-bold">
+      <h2
+        id="next-stop"
+        class="text-center text-4xl leading-[1.1] font-medium tracking-[-0.02em] sm:text-[88px]"
+      >
         Next Stop
       </h2>
-      <ul>
+      <ul class="mt-12 grid gap-5 sm:mt-16 sm:grid-cols-2">
         {posts.map(({ id, data, filePath }) => (
-          <li class="border-border border-b py-7 last:border-b-0">
-            <span class="tag-label">{data.category}</span>
-            <h3 class="mt-3 text-xl leading-snug font-semibold">
-              <a
-                class="hover:text-accent"
-                href={getPostUrl(id, filePath, Astro.currentLocale)}
-              >
-                {data.title}
-              </a>
-            </h3>
-            <p class="mt-2 font-mono text-sm leading-relaxed">
-              {data.description}
-            </p>
-            <Datetime
-              pubDatetime={data.pubDatetime}
-              modDatetime={data.modDatetime}
-              timezone={data.timezone}
-              icon={false}
-              class="mt-2 font-mono"
-            />
+          <li>
+            <a
+              href={getPostUrl(id, filePath, Astro.currentLocale)}
+              class="group border-border hover:border-foreground flex h-full flex-col border p-5"
+            >
+              <span class="flex items-start justify-between gap-6">
+                <h3 class="card-title">{data.title}</h3>
+                <span class="tag-label text-[9px]">{data.category}</span>
+              </span>
+              <p class="card-summary mt-3 mb-5">{data.description}</p>
+              <span class="group-hover:text-accent mt-auto font-mono text-xs">
+                [ read ]
+              </span>
+              <Datetime
+                pubDatetime={data.pubDatetime}
+                modDatetime={data.modDatetime}
+                timezone={data.timezone}
+                format="long"
+                class="border-border mt-4 border-t border-dashed pt-3 font-mono text-xs"
+              />
+            </a>
           </li>
         ))}
       </ul>

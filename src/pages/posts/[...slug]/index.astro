@@ -1,9 +1,9 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
-import { Image } from "astro:assets";
 import PostLayout from "@/layouts/PostLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import Cover from "@/components/Cover.astro";
 import Datetime from "@/components/Datetime.astro";
 import RelatedPosts from "@/components/RelatedPosts.astro";
 import { getPostSlug, getPostUrl } from "@/utils/getPostPaths";
@@ -42,8 +42,6 @@ const {
   timezone,
   author,
   category,
-  hero,
-  heroAlt,
   sample,
 } = post.data;
 
@@ -80,61 +78,63 @@ const ogImage = ogImageUrl
 >
   <Header />
 
-  <main id="main-content" class="app-layout pt-8 pb-16" data-pagefind-body>
-    {
-      hero && (
-        <Image
-          src={hero}
-          alt={heroAlt}
-          loading="eager"
-          fetchpriority="high"
-          class="mb-6 h-auto w-full"
-        />
-      )
-    }
+  <main id="main-content">
+    <div class="app-layout pt-10 sm:pt-[25px]" data-pagefind-body>
+      <Cover {post} priority />
 
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <span class="tag-label">{category}</span>
-      <div data-pagefind-ignore>
-        <ShareLinks />
+      <div class="mt-10 flex items-center justify-between gap-3">
+        <span class="tag-label">{category}</span>
+        <div data-pagefind-ignore>
+          <ShareLinks />
+        </div>
+      </div>
+
+      <h1
+        style={{ viewTransitionName: toTransitionName(post.id) }}
+        class="display-title mt-4"
+      >
+        {title}
+      </h1>
+
+      <p class="text-muted-foreground mt-4 font-mono text-sm leading-[1.6]">
+        {description}
+      </p>
+
+      <div class="text-muted-foreground mt-5 font-mono">
+        <p class="text-xs">
+          By <span class="text-foreground">{author}</span>
+        </p>
+        <Datetime
+          {pubDatetime}
+          {modDatetime}
+          {timezone}
+          class="mt-2 block text-[11px]"
+        />
+      </div>
+
+      {
+        sample && (
+          <p class="border-border mt-6 border px-4 py-3 font-mono text-xs leading-[1.5]">
+            Sample article: placeholder content that shows the layout. Replace
+            or delete it.
+          </p>
+        )
+      }
+
+      <article
+        id="article"
+        class="app-prose prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg) mt-10 w-full max-w-none"
+      >
+        <Content />
+      </article>
+
+      <div class="mt-12 flex" data-pagefind-ignore>
+        <ShareLinks open="after" />
       </div>
     </div>
 
-    <h1
-      style={{ viewTransitionName: toTransitionName(post.id) }}
-      class="mt-6 text-3xl leading-tight font-bold tracking-tight sm:text-[2.5rem]"
-    >
-      {title}
-    </h1>
-
-    <p class="mt-4 font-mono text-base leading-relaxed">{description}</p>
-
-    <div class="mt-6 flex flex-wrap items-center gap-x-3 font-mono text-sm">
-      <span class="font-semibold">{author}</span>
-      <span aria-hidden="true">/</span>
-      <Datetime {pubDatetime} {modDatetime} {timezone} icon={false} />
-    </div>
-
-    {
-      sample && (
-        <p class="border-accent mt-6 border-s-4 ps-4 font-mono text-sm">
-          Sample article: placeholder content that shows the layout. Replace or
-          delete it.
-        </p>
-      )
-    }
-
-    <article
-      id="article"
-      class="app-prose max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg) mt-10 w-full"
-    >
-      <Content />
-    </article>
-
-    <div data-pagefind-ignore>
-      <PostEnd {post} />
-      <RelatedPosts posts={related} />
-    </div>
+    <PostEnd {post} />
+    <RelatedPosts posts={related} />
   </main>
   <Footer />
 </PostLayout>
