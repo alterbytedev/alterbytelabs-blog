@@ -1,31 +1,40 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
-import { toTransitionName } from "@/utils/toTransitionName";
+import Cover from "./Cover.astro";
 import Datetime from "./Datetime.astro";
 
 type Props = {
-  variant?: "h2" | "h3";
-} & CollectionEntry<"posts">;
+  post: CollectionEntry<"posts">;
+  /** Width divided by height of the cover. */
+  ratio?: number;
+};
 
-const { variant: Heading = "h2", id, data, filePath } = Astro.props;
-
-const { title, description, ...props } = data;
+const { post, ratio = 16 / 9 } = Astro.props;
+const { title, description, category, pubDatetime, modDatetime, timezone } =
+  post.data;
 ---
 
-<li class="my-6">
+<li data-category={category}>
   <a
-    href={getPostUrl(id, filePath, Astro.currentLocale)}
-    class:list={[
-      "text-accent inline-block text-lg font-medium",
-      "decoration-dashed underline-offset-4 hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
+    href={getPostUrl(post.id, post.filePath, Astro.currentLocale)}
+    class="group block"
   >
-    <Heading transition:name={toTransitionName(id)}>
-      {title}
-    </Heading>
+    <div class="relative">
+      <Cover {post} {ratio} />
+      <span
+        class="tag-label absolute end-2 bottom-2 bg-white text-[9px] text-black"
+      >
+        {category}
+      </span>
+    </div>
+    <h2 class="card-title group-hover:text-accent mt-[19px]">{title}</h2>
+    <p class="card-summary mt-1.5">{description}</p>
+    <Datetime
+      {pubDatetime}
+      {modDatetime}
+      {timezone}
+      class="text-muted-foreground mt-2 block font-mono text-[11px]"
+    />
   </a>
-  <Datetime {...props} />
-  <p>{description}</p>
 </li>

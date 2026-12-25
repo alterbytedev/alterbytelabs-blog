@@ -16,13 +16,13 @@ export default defineAstroPaperConfig({
     dir: "ltr",
   },
   posts: {
-    perPage: 6,
-    perIndex: 6,
+    perPage: 20,
+    perIndex: 20,
   },
   features: {
     lightAndDarkMode: true,
     dynamicOgImage: true,
-    showArchives: true,
+    showArchives: false,
     showBackButton: false,
     editPost: { enabled: false },
     search: "pagefind",

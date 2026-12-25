@@ -9,7 +9,7 @@ import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
-import Card from "@/components/Card.astro";
+import PostList from "@/components/PostList.astro";
 import { postFilter } from "@/utils/postFilter";
 import { resolveTimezone } from "@/utils/resolveTimezone";
 import { getPostsByGroupCondition } from "./_utils/getPostsByGroupCondition";
@@ -77,21 +77,15 @@ const publishDate = (post: CollectionEntry<"posts">) =>
                       {monthGroup.length}
                     </sup>
                   </div>
-                  <ul>
-                    {monthGroup
-                      .sort(
+                  <div class="w-full">
+                    <PostList
+                      posts={monthGroup.sort(
                         (a, b) =>
-                          Math.floor(
-                            new Date(b.data.pubDatetime).getTime() / 1000
-                          ) -
-                          Math.floor(
-                            new Date(a.data.pubDatetime).getTime() / 1000
-                          )
-                      )
-                      .map(data => (
-                        <Card {...data} />
-                      ))}
-                  </ul>
+                          b.data.pubDatetime.getTime() -
+                          a.data.pubDatetime.getTime()
+                      )}
+                    />
+                  </div>
                 </div>
               ))}
           </div>

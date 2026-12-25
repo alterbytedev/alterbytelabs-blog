@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import Datetime from "./Datetime.astro";
+
+type Props = {
+  posts: CollectionEntry<"posts">[];
+};
+
+const { posts } = Astro.props;
+---
+
+<ul class="border-border border-t">
+  {
+    posts.map(({ id, data, filePath }) => (
+      <li class="border-border border-b" data-category={data.category}>
+        <a
+          href={getPostUrl(id, filePath, Astro.currentLocale)}
+          class="hover:text-accent grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[86px_1fr_auto]"
+        >
+          <Datetime
+            pubDatetime={data.pubDatetime}
+            modDatetime={data.modDatetime}
+            timezone={data.timezone}
+            class="text-muted-foreground font-mono text-[11px]"
+          />
+          <span class="text-lg leading-[1.3] font-medium tracking-[-0.3px] max-sm:order-last max-sm:col-span-2">
+            {data.title}
+          </span>
+          <span class="text-muted-foreground font-mono text-[10px] uppercase">
+            {data.category}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
