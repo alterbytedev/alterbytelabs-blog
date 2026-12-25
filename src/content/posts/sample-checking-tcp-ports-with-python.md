@@ -12,11 +12,11 @@ want to use. A TCP connection attempt does, and how it fails is a useful clue.
 
 ## Three outcomes
 
-| Result  | What happened             | Where to look first          |
-| ------- | ------------------------- | ---------------------------- |
-| open    | The handshake completed   | The application itself       |
-| refused | A reset came back         | Is the service listening?    |
-| timeout | Nothing came back in time | Firewall rules or routing    |
+| Result  | What happened             | Where to look first       |
+| ------- | ------------------------- | ------------------------- |
+| open    | The handshake completed   | The application itself    |
+| refused | A reset came back         | Is the service listening? |
+| timeout | Nothing came back in time | Firewall rules or routing |
 
 These are hints, not proof. A firewall can also be set to answer with a reset.
 
