@@ -5,6 +5,8 @@ import config from "@/config";
 
 export const BLOG_PATH = "src/content/posts";
 
+export const TOPICS = ["networking", "security", "automation"] as const;
+
 const posts = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: `./${BLOG_PATH}` }),
   schema: ({ image }) =>
@@ -15,7 +17,12 @@ const posts = defineCollection({
       title: z.string(),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
-      tags: z.array(z.string()).default(["others"]),
+      category: z.enum(TOPICS),
+      tags: z.array(z.string()).default([]),
+      hero: image().optional(),
+      heroAlt: z.string().default(""),
+      // Marks placeholder content with a visible notice.
+      sample: z.boolean().default(false),
       ogImage: image().or(z.string()).optional(),
       description: z.string(),
       canonicalURL: z.string().optional(),
