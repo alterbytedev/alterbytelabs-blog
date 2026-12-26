@@ -42,7 +42,6 @@ const {
   timezone,
   author,
   category,
-  sample,
   draft,
 } = post.data;
 
@@ -112,15 +111,6 @@ const ogImage = ogImageUrl
           class="mt-2 block text-[11px]"
         />
       </div>
-
-      {
-        sample && (
-          <p class="border-border mt-6 border px-4 py-3 font-mono text-xs leading-[1.5]">
-            Sample article: placeholder content that shows the layout. Replace
-            or delete it.
-          </p>
-        )
-      }
 
       {
         draft && (

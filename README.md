@@ -64,11 +64,6 @@ import diagram from "./_assets/diagram.svg";
 Tables and fenced code blocks are plain Markdown. Code blocks get a copy button,
 and ` ```bash file="name.sh" ` adds a file name.
 
-### Sample posts
-
-The posts named `sample-*` are placeholders, marked on the page by
-`sample: true`. Delete them, and their files in `_assets/`, when you add your own.
-
 ## Change the site
 
 | What                            | Where                        |

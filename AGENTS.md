@@ -29,7 +29,7 @@ tags: [tls, python]
 ---
 ```
 
-Do not set `sample: true`: it marks placeholder posts. Use `draft: true` until
+Use `draft: true` until
 the author approves; `SHOW_DRAFTS=true pnpm build` includes drafts in a private
 preview, never in a deployment. A post with a future date stays hidden until a build on or
 after that day.
@@ -120,7 +120,7 @@ made the packets too big, and the firewall dropped them."
 - `<Figure>`: a diagram in `src/content/posts/_assets/`, with useful `alt` text
   and a caption. Draw SVGs flat, in black, white, `#f1f2f4` and `#2478e0`.
 
-`sample-segmenting-a-small-network.mdx` uses all of them.
+See `velocloud-hub-gateway-or-direct.mdx` for a post with a diagram.
 
 ### Privacy
 

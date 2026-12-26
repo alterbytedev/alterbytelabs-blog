@@ -26,8 +26,6 @@ const posts = defineCollection({
       // Your own cover image, used instead of the generated one.
       hero: image().optional(),
       heroAlt: z.string().default(""),
-      // Marks placeholder content with a visible notice.
-      sample: z.boolean().default(false),
       ogImage: image().or(z.string()).optional(),
       description: z.string(),
       canonicalURL: z.string().optional(),

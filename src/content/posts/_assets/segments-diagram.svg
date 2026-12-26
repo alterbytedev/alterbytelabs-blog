@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" font-family="monospace" font-size="24" text-anchor="middle">
-<rect width="680" height="320" fill="#f1f2f4"/>
-<path d="M340 100V150M120 190V150H560V190M340 150V190" fill="none" stroke="#000" stroke-width="2"/>
-<rect x="250" y="40" width="180" height="60" fill="#2478e0"/><text x="340" y="78" fill="#fff">router</text>
-<rect x="30" y="190" width="180" height="80" fill="#fff" stroke="#000" stroke-width="2"/><text x="120" y="238" fill="#000">trusted</text>
-<rect x="250" y="190" width="180" height="80" fill="#fff" stroke="#000" stroke-width="2"/><text x="340" y="238" fill="#000">guest</text>
-<rect x="470" y="190" width="180" height="80" fill="#fff" stroke="#000" stroke-width="2"/><text x="560" y="238" fill="#000">devices</text>
-</svg>
