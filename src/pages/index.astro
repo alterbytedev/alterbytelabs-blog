@@ -17,11 +17,12 @@ const t = useTranslations(locale);
 
 // Featured posts first, then newest. The first six become cards.
 const CARDS = 6;
-const RATIOS = [16 / 9, 3 / 2, 1];
 const posts = getSortedPosts(await getCollection("posts")).sort(
   (a, b) => Number(b.data.featured ?? false) - Number(a.data.featured ?? false)
 );
 const cards = posts.slice(0, CARDS);
+// Up to four cards look best as two by two, without a lone card on the last row.
+const columns = cards.length > 4 ? "lg:grid-cols-3" : "lg:grid-cols-2";
 const rows = posts.slice(CARDS, CARDS + config.posts.perIndex);
 const hasMore = posts.length > CARDS + rows.length;
 
@@ -68,17 +69,13 @@ const filters = ["all", ...TOPICS];
     </aside>
 
     <div>
-      <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-[30px]">
-        {
-          cards.map((post, index) => (
-            <Card {post} ratio={RATIOS[index % RATIOS.length]} />
-          ))
-        }
+      <ul class:list={["grid gap-x-5 md:grid-cols-2 lg:gap-x-[30px]", columns]}>
+        {cards.map(post => <Card {post} />)}
       </ul>
 
       {
         rows.length > 0 && (
-          <div class="mt-16">
+          <div class="mt-5">
             <PostList posts={rows} />
           </div>
         )

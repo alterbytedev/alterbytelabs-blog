@@ -6,22 +6,24 @@ import Datetime from "./Datetime.astro";
 
 type Props = {
   post: CollectionEntry<"posts">;
-  /** Width divided by height of the cover. */
-  ratio?: number;
 };
 
-const { post, ratio = 16 / 9 } = Astro.props;
+const { post } = Astro.props;
 const { title, description, category, pubDatetime, modDatetime, timezone } =
   post.data;
 ---
 
-<li data-category={category}>
+<!-- Subgrid: titles, summaries and dates line up across a row. -->
+<li
+  data-category={category}
+  class="row-span-4 mb-9 grid grid-rows-subgrid lg:mb-11"
+>
   <a
     href={getPostUrl(post.id, post.filePath, Astro.currentLocale)}
-    class="group block"
+    class="group row-span-4 grid grid-rows-subgrid"
   >
     <div class="relative">
-      <Cover {post} {ratio} />
+      <Cover {post} />
       <span
         class="card-tag absolute end-2 bottom-[9px] border-white bg-white text-black"
       >

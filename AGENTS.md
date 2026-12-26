@@ -65,7 +65,7 @@ creative with the drawing, but keep the look that makes this blog recognisable:
   networks, layers for security, repeating waves for automation). A new idea, not
   a variation of an existing one. Thin lines, with dots on the points that matter.
 - `Cover.astro` adds the grid, line weight and dot letters. Leave those alone.
-- The drawing stays within `reach`, works at 2:1, 16:9, 3:2 and 1:1, and leaves
+- The drawing stays within `reach`, works at 2:1, and leaves
   the letters easy to read. Check a post page and the home page, light and dark.
 - The name is one short lowercase word.
 
