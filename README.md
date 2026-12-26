@@ -20,6 +20,9 @@ Search only works after `pnpm build`.
 
 ## Add a post
 
+Writing with an AI agent? [AGENTS.md](AGENTS.md) holds the style rules, so a prompt
+such as "Write a post about checking MTU problems over a VPN" is enough.
+
 Create `src/content/posts/my-post.md` (use `.mdx` to use the components). The
 file name becomes the address: `/posts/my-post`.
 
@@ -29,9 +32,9 @@ title: "My post"
 description: "One or two sentences, shown under the title."
 pubDatetime: 2026-12-25T09:00:00Z
 category: networking # networking, security or automation
+coverText: "VLANS" # one or two words for the cover, 12 characters at most
 tags: [vlan]
 # Optional:
-coverText: "VLANS" # drawn on the cover, 18 characters at most
 hero: ./_assets/my-hero.svg # your own cover instead of the drawn one
 heroAlt: "What the image shows."
 draft: false

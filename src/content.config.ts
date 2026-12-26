@@ -19,8 +19,11 @@ const posts = defineCollection({
       draft: z.boolean().optional(),
       category: z.enum(TOPICS),
       tags: z.array(z.string()).default([]),
-      // Short text drawn on the generated cover. Defaults to the category.
-      coverText: z.string().max(18).optional(),
+      // One or two words drawn in dots on the generated cover.
+      coverText: z
+        .string()
+        .max(12)
+        .regex(/^[A-Za-z0-9 -]+$/, "Use only letters, digits, spaces, hyphens"),
       // Your own cover image, used instead of the generated one.
       hero: image().optional(),
       heroAlt: z.string().default(""),
