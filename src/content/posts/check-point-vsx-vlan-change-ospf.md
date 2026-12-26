@@ -5,7 +5,7 @@ pubDatetime: 2026-12-25T03:00:00Z
 category: security
 coverText: "VLAN SWAP"
 tags: [check-point, vsx, ospf, vlan]
-draft: true
+draft: false
 ---
 
 We had to change the VLAN ID of one interface on a Check Point VSX virtual system.

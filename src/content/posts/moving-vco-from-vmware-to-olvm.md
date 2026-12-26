@@ -5,7 +5,7 @@ pubDatetime: 2026-12-25T04:00:00Z
 category: networking
 coverText: "VCO MOVE"
 tags: [velocloud, sd-wan, olvm, migration]
-draft: true
+draft: false
 ---
 
 A company in Indonesia was moving from VMware to Oracle Linux Virtualization
