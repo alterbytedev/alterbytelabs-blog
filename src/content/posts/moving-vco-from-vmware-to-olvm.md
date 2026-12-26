@@ -19,8 +19,8 @@ backup tool that supports both platforms. We backed up the VCO on VMware and
 restored it on OLVM.
 
 The VM booted, but many services inside the VCO did not run properly. The VCO is a
-Linux server with many services on it. For example, the web server did not open
-port 443.
+Linux server with many services on it. For example, port 443 was open, but the web
+service behind it did not work and showed many errors.
 
 My guess is that something in the VCO was still tied to the old VM, such as a
 UUID or the hardware identity. I did not prove this, and I found no document that
