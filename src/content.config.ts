@@ -2,10 +2,9 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
+import { TOPICS } from "@/topics";
 
 export const BLOG_PATH = "src/content/posts";
-
-export const TOPICS = ["networking", "security", "automation"] as const;
 
 const posts = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: `./${BLOG_PATH}` }),

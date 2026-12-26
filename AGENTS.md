@@ -6,8 +6,12 @@ covers how to write a post and change the site without breaking the style.
 
 ## Write a new post
 
-1. Agree on one problem or question the post answers. Use facts from the author;
-   ask when something is missing. Never invent results, numbers or experience.
+The author sends the problem, what happened and the solution, often as rough notes
+in Indonesian. Turn that into a finished English post: you choose the angle,
+structure, title, category, tags and cover text without asking.
+
+1. Ask only for facts that the post cannot work without. Never invent results,
+   numbers, causes or experience.
 2. Create `src/content/posts/<short-slug>.md`, or `.mdx` if it needs
    `PullQuote` or `Figure`. The file name becomes the address.
 3. Fill in the frontmatter below and write the body.
@@ -19,7 +23,7 @@ covers how to write a post and change the site without breaking the style.
 title: "Catch an expiring TLS certificate before your users do"
 description: "Read a certificate's expiry date with Python and fail loudly when it is close."
 pubDatetime: 2026-12-25T09:00:00Z
-category: security # networking, security or automation
+category: security # a topic from src/topics.ts
 coverText: "EXPIRY"
 tags: [tls, python]
 ---
@@ -34,8 +38,7 @@ after that day.
 `src/components/Cover.astro` draws the cover at build time, so do not create or
 generate an image. You choose two things:
 
-- `category` sets the colour and pattern: networking is a blue mesh, security is
-  black with nested hexagons, automation is amber with waves.
+- `category` sets the colour and pattern, both defined in `src/topics.ts`.
 - `coverText` is written in dots. Use one or two words, 12 characters at most,
   only A-Z, 0-9, spaces and hyphens. Four to nine characters look best.
 
@@ -45,14 +48,65 @@ Do not reuse the text of another post (`grep -rh coverText src/content/posts`).
 
 Set `hero` and `heroAlt` only when the author supplies an image.
 
-### Text
+### New category
 
-- Title: a clear promise or question in sentence case, about 60 characters.
-- Description: one or two sentences; it shows on cards and in search results.
-- Open with the problem in two or three sentences. No "In this article".
-- Use `##` headings, short paragraphs and plain words. First person is fine.
-- Length follows the topic; 400 to 900 words suits most posts.
-- End with a check the reader can run or a clear next step.
+Use an existing category when it fits; tags cover the details. When a post really
+needs a new one, add it yourself and tell the author what you picked. Do not ask
+them to choose a colour or pattern.
+
+Add one entry to `src/topics.ts`; the filter, labels and covers follow. Be
+creative with the drawing, but keep the look that makes this blog recognisable:
+
+- One flat, strong background colour, clearly different from the others, with
+  `#fff` or `#000` ink, whichever reads better (contrast of at least 4:1). No gradients,
+  shadows, icons or pictures.
+- One geometric line drawing that says something about the topic (a mesh for
+  networks, layers for security, repeating waves for automation). A new idea, not
+  a variation of an existing one. Thin lines, with dots on the points that matter.
+- `Cover.astro` adds the grid, line weight and dot letters. Leave those alone.
+- The drawing stays within `reach`, works at 2:1, 16:9, 3:2 and 1:1, and leaves
+  the letters easy to read. Check a post page and the home page, light and dark.
+- The name is one short lowercase word.
+
+### Voice
+
+The author is an Indonesian engineer who writes in English. The post should sound
+like that: clear, direct, a bit informal, easy for readers whose first language
+is not English either.
+
+- Use common words and short sentences, one idea each, mostly under 20 words.
+  Correct grammar, but no idioms, wordplay, metaphors or literary phrases.
+  Technical terms are fine.
+- Tell it in the first person and in order: what happened, what I checked, what
+  the cause was, how I fixed it. Include a wrong guess if the author mentions one.
+- Prefer the concrete detail from the author's notes to a general statement.
+- Avoid what makes text sound generated: "delve", "leverage", "seamless",
+  "robust", "crucial", "in today's world", "it's not just X, it's Y", groups of
+  three for effect, dashes in the middle of sentences, and a closing summary that
+  repeats the post.
+- Do not add spelling or grammar mistakes to seem human.
+
+Too much: "What initially appeared to be a trivial latency anomaly ultimately
+revealed a far more nuanced interplay between encapsulation and fragmentation."
+
+Right: "At first I thought it was a latency problem. It was the MTU. The VPN header
+made the packets too big, and the firewall dropped them."
+
+### Length
+
+- As short as the message allows. A simple fix is often 200 to 400 words.
+- Go longer only when the reader needs it to follow or repeat the steps safely.
+- Paragraphs of one to three sentences. Use a list, table, command or diagram when
+  it is quicker to read than text.
+- Before finishing, delete every sentence that the reader would not miss.
+
+### Structure
+
+- Title: what the post solves, in sentence case, about 60 characters.
+- Description: one short sentence or two; it shows on cards and in search results.
+- Start with the problem in one to three sentences. No "In this article".
+- Use `##` headings that say what the section does.
+- End when the fix is shown and checked, or with one next step.
 
 ### Building blocks
 
@@ -80,8 +134,6 @@ the documentation ranges `192.0.2.0/24`, `198.51.100.0/24` and `203.0.113.0/24`.
   `src/styles/global.css`, article styles in `src/styles/typography.css`. Reuse
   those before adding new ones.
 - Lists use `Card.astro` and `PostList.astro`; do not build another.
-- A new topic needs an entry in `TOPICS` (`src/content.config.ts`) and a colour
-  and pattern in `Cover.astro`.
 - Do not add analytics, trackers, secrets or third-party requests, and do not copy
   other sites' logos, artwork, fonts or text.
 - Update `README.md` and this file in the same change when they no longer match.

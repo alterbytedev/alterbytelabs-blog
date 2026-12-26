@@ -41,7 +41,7 @@ draft: false
 ---
 ```
 
-Without a `hero`, the cover is drawn at build time by `Cover.astro`: colour and
+Without a `hero`, the cover is drawn at build time from `src/topics.ts`: colour and
 pattern follow the category, and `coverText` (letters, digits, spaces and
 hyphens) appears in dots.
 
@@ -71,16 +71,15 @@ The posts named `sample-*` are placeholders, marked on the page by
 
 ## Change the site
 
-| What                           | Where                        |
-| ------------------------------ | ---------------------------- |
-| Site name, description, author | `astro-paper.config.ts`      |
-| Share links, social links      | `astro-paper.config.ts`      |
-| Topics                         | `src/content.config.ts`      |
-| Cover colours and patterns     | `src/components/Cover.astro` |
-| Colours                        | `src/styles/theme.css`       |
-| Column width                   | `src/styles/global.css`      |
-| Fonts                          | `astro.config.ts`            |
-| About page                     | `src/content/pages/about.md` |
+| What                            | Where                        |
+| ------------------------------- | ---------------------------- |
+| Site name, description, author  | `astro-paper.config.ts`      |
+| Share links, social links       | `astro-paper.config.ts`      |
+| Topics, cover colours, patterns | `src/topics.ts`              |
+| Colours                         | `src/styles/theme.css`       |
+| Column width                    | `src/styles/global.css`      |
+| Fonts                           | `astro.config.ts`            |
+| About page                      | `src/content/pages/about.md` |
 
 ## Checks and CI/CD
 
