@@ -24,9 +24,10 @@ const links = [
   { label: "RSS", href: getAssetPath("rss.xml") },
 ];
 
-// The site name is stretched to the page width whatever its length.
+// The site name is stretched to the page width. If the name changes, check that its
+// first and last letters still line up with the page edges (x and textLength below).
 const nameWidth = 1000;
-const nameSize = nameWidth / (site.title.length * 0.52);
+const nameSize = nameWidth / (site.title.length * 0.49);
 ---
 
 <footer
@@ -44,9 +45,9 @@ const nameSize = nameWidth / (site.title.length * 0.52);
     overflow="visible"
   >
     <text
-      x="-7"
+      x="-1"
       y={nameSize * 0.8}
-      textLength={nameWidth + 11}
+      textLength={nameWidth + 5}
       font-size={nameSize}
       font-weight="500"
       fill="currentColor">{site.title}</text
