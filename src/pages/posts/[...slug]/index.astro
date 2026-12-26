@@ -9,6 +9,7 @@ import RelatedPosts from "@/components/RelatedPosts.astro";
 import { getPostSlug, getPostUrl } from "@/utils/getPostPaths";
 import { getRelatedPosts } from "@/utils/getRelatedPosts";
 import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getPostAddress } from "@/utils/postMarkdown";
 import { toTransitionName } from "@/utils/toTransitionName";
 import ShareLinks from "./_components/ShareLinks.astro";
 import PostEnd from "@/custom/PostEnd.astro";
@@ -75,6 +76,7 @@ const ogImage = ogImageUrl
   canonicalURL={canonicalURL}
   pubDatetime={pubDatetime}
   modDatetime={modDatetime}
+  markdownURL={getPostAddress(post, ".md")}
 >
   <Header />
 

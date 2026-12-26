@@ -5,6 +5,8 @@ User-agent: *
 Allow: /
 
 Sitemap: ${sitemapURL.href}
+
+# Index of all posts for AI tools: ${new URL("llms.txt", sitemapURL).href}
 `;
 
 export const GET: APIRoute = ({ site }) => {
