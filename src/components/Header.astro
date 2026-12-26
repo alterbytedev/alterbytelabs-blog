@@ -2,6 +2,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
+import Logo from "@/assets/icons/Logo.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -26,9 +27,10 @@ const t = useTranslations(locale);
   >
     <a
       href={getRelativeLocaleUrl(locale, "")}
-      class="justify-self-start text-[22px] leading-none font-medium tracking-[-0.3px]"
+      class="flex items-center gap-2.5 justify-self-start text-[22px] leading-none font-medium tracking-[-0.3px]"
     >
-      {site.title}
+      <Logo class="size-6 shrink-0" aria-hidden="true" />
+      AlterByte Labs
     </a>
     <p class="font-mono text-xs leading-[1.5] max-md:hidden">
       {site.description}
