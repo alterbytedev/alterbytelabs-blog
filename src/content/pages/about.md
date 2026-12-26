@@ -1,26 +1,27 @@
 ---
 title: "About"
-description: "Rama is an IT consultant and engineer working across networks, security and software since 2015."
+description: "Rama is an IT consultant and engineer, working with networks, security, servers and software since 2015."
 ---
 
-Hi, I'm Rama. I've worked in IT since 2015, and I'm a generalist by choice: I
-connect the dots between networks, security, servers and software.
+Hi, I'm Rama. I have worked in IT since 2015. I'm a generalist: I work with
+networks, security, servers and software, and I like to connect the dots between
+them.
 
-Most real problems don't stay in one box. A "slow application" can turn out to be
-a firewall rule, a routing change or a missing process. I like following the
-problem across those borders until the cause is clear, then building something so
-it doesn't come back.
+This helps because many problems are not in only one area. An application feels
+slow, but the cause can be a firewall rule or a routing change. I check each part
+until I find the real cause, and then I fix it.
 
 ## What I do
 
-- **Networks and infrastructure:** troubleshooting, upgrades and root cause
-  analysis across network, firewall, VPN, SD-WAN, server and cloud.
-- **Leading technical work:** I supervise cases and still get hands-on, and I
-  explain the result in words that both engineers and managers can use.
-- **Software and automation:** I build web applications and internal tools, using
-  AI in my daily work, that help companies replace repetitive work with a system.
+- **Network and infrastructure:** I handle troubleshooting, upgrades and root
+  cause analysis for network, firewall, VPN, SD-WAN, server and cloud.
+- **Technical lead:** I supervise cases and still do the hands-on work. I also
+  explain the result in simple words, for engineers and for managers.
+- **Software and automation:** I like to solve problems with software. I build web
+  applications and tools that make work easier for a company, and I use AI to
+  build them faster.
 
 ## Why this blog
 
-I write down what I learn while solving problems: short, practical notes on
-networking, security and automation. I hope they save you an hour or two.
+I write about problems I have solved, so I don't forget them. Maybe they can help
+you too.
