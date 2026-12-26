@@ -7,11 +7,24 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-inter);
-  --font-mono: var(--font-plex-mono);
+  --font-app: var(--font-text);
+  --font-mono: var(--font-code);
+  /* Phone up to 767px, tablet up to 1024px, desktop above. */
+  --breakpoint-lg: 1025px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-md: 768px;
+  --breakpoint-sm: 640px;
 }
 
 /* Light theme values */
+/* Bring Inter Tight to the width and weight of PP Neue Montreal, the font this
+   layout was measured with. With that font, use 0em, 0em and 400. */
+:root {
+  --fit: -0.023em;
+  --fit-title: -0.008em;
+  --text-weight: 300;
+}
+
 :root,
 [data-theme="light"] {
   --background: #ffffff;
