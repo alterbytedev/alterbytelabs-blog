@@ -31,7 +31,7 @@ const nameSize = nameWidth / (site.title.length * 0.52);
 
 <footer
   class:list={[
-    "wide-layout pt-24 pb-10 font-mono text-xs",
+    "wide-layout pt-10 pb-5 font-mono text-xs md:pt-[60px] md:pb-[30px]",
     { "mt-auto": !noMarginTop },
     className,
   ]}
@@ -44,30 +44,34 @@ const nameSize = nameWidth / (site.title.length * 0.52);
     overflow="visible"
   >
     <text
-      x="-10"
+      x="-7"
       y={nameSize * 0.8}
-      textLength={nameWidth + 16}
+      textLength={nameWidth + 11}
       font-size={nameSize}
       font-weight="500"
       fill="currentColor">{site.title}</text
     >
   </svg>
 
-  <div class="border-border mt-6 grid border sm:grid-cols-[1fr_auto_1fr]">
-    <div class="crossed border-border max-sm:hidden sm:border-e"></div>
-    <div class="px-6 py-6 sm:w-90">
+  <div
+    class="border-border mt-[25px] grid border md:mt-[calc(19px+clamp(8px,1vw,18px))] md:grid-cols-[1fr_auto_1fr]"
+  >
+    <div class="crossed border-border max-md:hidden md:border-e"></div>
+    <div class="px-4 py-[18px] md:w-90 md:p-6">
       <p class="leading-4">{site.description}</p>
       <a
         href={getAssetPath("rss.xml")}
-        class="hover:text-accent mt-3 inline-block underline underline-offset-4"
+        class="hover:text-accent mt-2.5 inline-block underline decoration-1 underline-offset-3"
       >
         Follow with RSS
       </a>
     </div>
-    <div class="crossed border-border max-sm:hidden sm:border-s"></div>
+    <div class="crossed border-border max-md:hidden md:border-s"></div>
   </div>
 
-  <div class="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+  <div
+    class="mt-[19px] flex flex-wrap items-center justify-between gap-x-8 gap-y-4"
+  >
     <span>&#169; {currentYear} {site.title}</span>
     <Socials />
     <ul class="flex flex-wrap gap-x-5 gap-y-2">

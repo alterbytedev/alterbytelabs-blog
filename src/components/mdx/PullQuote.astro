@@ -11,7 +11,7 @@ const { size = "large", cite } = Astro.props;
 
 <figure
   class:list={[
-    "not-prose border-foreground my-18 border-y py-12",
+    "not-prose border-foreground my-18 border-y pt-11 pb-[46px]",
     { "lg:-mx-[70px]": size === "large" },
   ]}
 >
@@ -19,15 +19,15 @@ const { size = "large", cite } = Astro.props;
     class:list={[
       "font-medium text-balance opacity-100!",
       size === "large"
-        ? "text-[40px] leading-none tracking-[-0.055em] sm:text-[78px] sm:leading-[0.98]"
-        : "text-[28px] leading-[1.15] tracking-[-0.04em] sm:text-[39px]",
+        ? "text-[clamp(44px,6.7vw,78px)] leading-[0.98] tracking-[-0.07em]"
+        : "text-[clamp(22px,3.35vw,39px)] leading-[1.15] tracking-[-0.04em]",
     ]}
   >
     <slot />
   </blockquote>
   {
     cite && (
-      <figcaption class="text-muted-foreground mt-6 font-mono text-xs">
+      <figcaption class="text-muted-foreground mt-[18px] font-mono text-[11px] leading-[1.4] tracking-[0.04em] uppercase">
         {cite}
       </figcaption>
     )

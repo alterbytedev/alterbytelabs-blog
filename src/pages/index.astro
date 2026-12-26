@@ -34,19 +34,19 @@ const filters = ["all", ...TOPICS];
     id="main-content"
     data-layout="index"
     data-home-path={getRelativeLocaleUrl(locale, "")}
-    class="wide-layout grid grid-cols-1 gap-[30px] pt-[30px] lg:grid-cols-[minmax(200px,338px)_1fr]"
+    class="wide-layout grid grid-cols-1 gap-[30px] pt-[30px] lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]"
   >
     <h1 class="sr-only">{config.site.title}</h1>
 
-    <aside class="self-start font-mono lg:sticky lg:top-[100px]">
+    <aside class="self-start font-mono lg:sticky lg:top-20">
       <fieldset
         id="topic-filter"
-        class="max-lg:border-foreground flex flex-wrap justify-between gap-x-3 gap-y-2.5 max-lg:border max-lg:p-3 lg:flex-col"
+        class="max-lg:border-foreground flex flex-wrap justify-between gap-x-3 gap-y-2 leading-[normal] max-lg:border max-lg:p-3 lg:flex-col"
       >
         <legend class="mb-3 text-xs max-lg:sr-only">Filter by</legend>
         {
           filters.map(topic => (
-            <label class="hover:text-accent flex cursor-pointer items-center gap-1.5 text-[11px] capitalize sm:gap-2 sm:text-[13px]">
+            <label class="hover:text-accent flex cursor-pointer items-center gap-1.5 text-[11px] capitalize md:gap-2 md:text-[13px]">
               <input
                 type="radio"
                 name="topic"
@@ -61,14 +61,14 @@ const filters = ["all", ...TOPICS];
       </fieldset>
       <a
         href={getAssetPath("rss.xml")}
-        class="border-foreground hover:bg-foreground hover:text-background mt-7 inline-block rounded-full border px-3.5 py-2 text-[11px] leading-none tracking-wide uppercase max-lg:hidden"
+        class="border-foreground hover:bg-foreground hover:text-background mt-[26px] inline-block rounded-full border px-[13px] py-[9px] text-[11px] leading-none tracking-[0.02em] uppercase max-lg:hidden"
       >
         Follow with RSS
       </a>
     </aside>
 
     <div>
-      <ul class="grid gap-x-[30px] gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+      <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-[30px]">
         {
           cards.map((post, index) => (
             <Card {post} ratio={RATIOS[index % RATIOS.length]} />
@@ -87,7 +87,7 @@ const filters = ["all", ...TOPICS];
         hasMore && (
           <a
             href={getRelativeLocaleUrl(locale, "posts")}
-            class="border-border hover:text-accent mt-1 block border p-3 text-center font-mono text-xs"
+            class="border-border hover:text-accent mt-1 block border border-dashed py-3.5 text-center font-mono text-xs"
           >
             {t.home.allPosts}
           </a>

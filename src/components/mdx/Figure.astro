@@ -13,7 +13,9 @@ const { src, alt, caption } = Astro.props;
 
 <figure class="my-8">
   <Image src={src} alt={alt} class="my-0! h-auto w-full" />
-  <figcaption class="text-foreground! mt-3! font-mono text-xs!">
+  <figcaption
+    class="text-foreground! mt-3! font-mono text-xs! leading-4! tracking-normal"
+  >
     {caption}
   </figcaption>
 </figure>

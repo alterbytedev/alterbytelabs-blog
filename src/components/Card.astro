@@ -23,7 +23,7 @@ const { title, description, category, pubDatetime, modDatetime, timezone } =
     <div class="relative">
       <Cover {post} {ratio} />
       <span
-        class="tag-label absolute end-2 bottom-2 bg-white text-[9px] text-black"
+        class="card-tag absolute end-2 bottom-[9px] border-white bg-white text-black"
       >
         {category}
       </span>
@@ -34,7 +34,7 @@ const { title, description, category, pubDatetime, modDatetime, timezone } =
       {pubDatetime}
       {modDatetime}
       {timezone}
-      class="text-muted-foreground mt-2 block font-mono text-[11px]"
+      class="text-muted-foreground mt-2 block font-mono text-[11px] leading-[normal]"
     />
   </a>
 </li>

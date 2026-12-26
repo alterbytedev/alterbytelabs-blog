@@ -38,7 +38,7 @@ const { open = "before" } = Astro.props;
 {
   items.some(({ Icon }) => Icon) && (
     <details class="relative">
-      <summary class="tag-label block! cursor-pointer list-none dark:bg-white dark:text-black [&::-webkit-details-marker]:hidden">
+      <summary class="tag-label block! cursor-pointer list-none tracking-[0.05em] dark:bg-white dark:text-black [&::-webkit-details-marker]:hidden">
         {t.post.sharePostIntro}
       </summary>
       <ul

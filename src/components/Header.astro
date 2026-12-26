@@ -26,21 +26,23 @@ const t = useTranslations(locale);
   >
     <a
       href={getRelativeLocaleUrl(locale, "")}
-      class="justify-self-start text-[22px] leading-none font-medium tracking-[-0.6px]"
+      class="justify-self-start text-[22px] leading-none font-medium tracking-[-0.3px]"
     >
       {site.title}
     </a>
-    <p class="font-mono text-xs max-md:hidden">{site.description}</p>
-    <div class="-me-2 flex items-center justify-self-end">
+    <p class="font-mono text-xs leading-[1.5] max-md:hidden">
+      {site.description}
+    </p>
+    <div class="-me-[5px] flex items-center justify-self-end">
       {
         features.search !== false && (
           <a
             href={getRelativeLocaleUrl(locale, "search")}
-            class="hover:text-accent flex size-8 items-center justify-center"
+            class="hover:text-accent flex size-[26px] items-center justify-center"
             title={t.nav.search}
             aria-label={t.nav.search}
           >
-            <IconSearch class="size-[18px]" />
+            <IconSearch class="size-4" />
           </a>
         )
       }
@@ -48,13 +50,13 @@ const t = useTranslations(locale);
         features.lightAndDarkMode && (
           <button
             id="theme-btn"
-            class="hover:text-accent flex size-8 items-center justify-center"
+            class="hover:text-accent flex size-[26px] items-center justify-center"
             title={t.a11y.toggleTheme}
             aria-label="auto"
             aria-live="polite"
           >
-            <IconSunHigh class="size-[18px] dark:hidden" />
-            <IconMoon class="hidden size-[18px] dark:block" />
+            <IconSunHigh class="size-4 dark:hidden" />
+            <IconMoon class="hidden size-4 dark:block" />
           </button>
         )
       }

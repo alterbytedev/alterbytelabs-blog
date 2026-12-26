@@ -6,6 +6,10 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @layer base {
+  html {
+    /* Exact letter widths. Without this, Linux rounds them and spacing looks uneven. */
+    text-rendering: geometricPrecision;
+  }
   * {
     @apply border-border outline-accent/75;
     scrollbar-width: auto;
@@ -23,29 +27,36 @@
 }
 
 @utility max-w-app {
-  max-width: 48.25rem; /* 740px column plus the 1rem side padding */
+  max-width: 800px; /* 740px column plus the side padding */
 }
 
 @utility app-layout {
-  @apply max-w-app mx-auto w-full px-4;
+  @apply max-w-app mx-auto w-full px-4 md:px-6 lg:px-[30px];
 }
 
 /* Edge-to-edge areas: header, home page and footer. */
 @utility wide-layout {
-  @apply w-full px-4 sm:px-[30px];
+  @apply w-full px-4 md:px-6 lg:px-[30px];
 }
 
 /* Small black label with white uppercase mono text (category, Share). */
 @utility tag-label {
-  @apply inline-block bg-black px-2 py-1 font-mono text-[10px] leading-[11px] tracking-wide whitespace-nowrap text-white uppercase;
+  @apply inline-block bg-black px-2 py-1 font-mono text-[10px] leading-[normal] whitespace-nowrap text-white uppercase;
 }
 
 @utility display-title {
-  @apply text-[28px] leading-[1.2] font-medium tracking-[-1px] sm:text-[42px];
+  @apply text-[28px] leading-[1.2] font-medium md:text-[36px] lg:text-[42px];
+  letter-spacing: calc(-1px + var(--fit-title));
 }
 
 @utility card-title {
-  @apply text-[21px] leading-[1.3] font-medium tracking-[-0.3px];
+  @apply text-[21px] leading-[1.3] font-medium;
+  letter-spacing: calc(-0.3px + var(--fit-title));
+}
+
+/* Tag on a card: smaller than tag-label. */
+@utility card-tag {
+  @apply inline-block border border-black bg-black px-1.5 py-[3px] font-mono text-[9px] leading-none whitespace-nowrap text-white uppercase;
 }
 
 @utility card-summary {
