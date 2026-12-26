@@ -30,7 +30,8 @@ tags: [tls, python]
 ```
 
 Do not set `sample: true`: it marks placeholder posts. Use `draft: true` until
-the author approves. A post with a future date stays hidden until a build on or
+the author approves; `SHOW_DRAFTS=true pnpm build` includes drafts in a private
+preview, never in a deployment. A post with a future date stays hidden until a build on or
 after that day.
 
 ### Cover

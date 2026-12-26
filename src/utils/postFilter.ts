@@ -9,9 +9,17 @@ dayjs.extend(utc);
 dayjs.extend(timezone);
 
 /**
+ * Whether a post is a draft that must stay out of this build. `SHOW_DRAFTS=true`
+ * includes drafts, for a private preview only.
+ */
+export function isHiddenDraft({ data }: CollectionEntry<"posts">) {
+  return Boolean(data.draft) && process.env.SHOW_DRAFTS !== "true";
+}
+
+/**
  * Determines whether a post is eligible to be listed/rendered.
  *
- * - Excludes drafts always
+ * - Excludes drafts, unless `SHOW_DRAFTS=true`
  * - In production, excludes posts whose `pubDatetime` falls on a later calendar
  *   day than the build date, both read in the site (or per-post) timezone
  * - In dev, always shows non-draft posts to make authoring easier
@@ -20,8 +28,9 @@ dayjs.extend(timezone);
  * `pubDatetime` day, not at a time of day. `Datetime.astro` uses the same
  * timezone, so the byline shows that day unless a later `modDatetime` is set.
  */
-export function postFilter({ data }: CollectionEntry<"posts">) {
-  if (data.draft) return false;
+export function postFilter(post: CollectionEntry<"posts">) {
+  const { data } = post;
+  if (isHiddenDraft(post)) return false;
   if (import.meta.env.DEV) return true;
 
   const tz = resolveTimezone(data.timezone ?? config.site.timezone);
