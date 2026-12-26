@@ -12,10 +12,9 @@ import Figure from "@/components/mdx/Figure.astro";
 import diagram from "./_assets/packetmotion-lab.svg";
 
 Many small businesses in Indonesia connect their offices with normal internet from
-local ISPs. I am building PacketMotion for them: a small SD-WAN on Debian that uses
-open source parts.
+local ISPs. I am building PacketMotion for them. The goal is an open source SD-WAN on Debian that can run on a VM or on hardware.
 
-It is still a lab project. Do not use it in production.
+It is still a lab project, and I have not tested it at a real site. Do not use it in production.
 
 ## How it is built
 
@@ -55,8 +54,9 @@ in another city.
 | Dashboard, API and agent                   | Works in the lab         |
 | WireGuard tunnel between Hub and Edge      | Works in the lab         |
 | Tunnel after a reboot                      | Works in the lab         |
-| eBGP with FRR | Works in a virtual test network |
-| Traffic from one office LAN to another     | Written, not proven      |
+| eBGP with FRR | Works in the lab |
+| Ping from one LAN to another | Works in the lab |
+| Real sites and real hardware | Not tested |
 | Moving to another Hub when one fails       | Not proven               |
 | NAT, MTU and many sites                    | Not fully tested         |
 | EVPN                                       | Only an idea for later   |
@@ -67,6 +67,6 @@ treats these as different states.
 
 ## Next step
 
-Next I want to prove traffic between two office LANs, then Hub failure. The code
+Next I want to test what happens when a Hub fails. The code
 and the notes are on
 [GitHub](https://github.com/alterbytedev/packetmotion-sdwan).

@@ -42,6 +42,18 @@ need to move the VM at all. We only needed a new, empty VCO on OLVM.
 
 Both VCOs now run on OLVM, and we lost no data.
 
+## What happened to the network
+
+The Edges were not affected. The VCO is only the management plane, so user traffic
+does not pass through it.
+
+But there were two limits during the migration:
+
+- We could not make configuration changes.
+- Only one VCO was running, so there was no DR if it failed.
+
+Tell the team about this before you start, and plan no SD-WAN changes for that time.
+
 ## What to check before you start
 
 - **Version.** The new standby must run the same VCO version as the active one.
