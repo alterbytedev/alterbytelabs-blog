@@ -5,7 +5,7 @@
   .app-prose {
     @apply prose;
     font-size: 17px;
-    line-height: 1.7;
+    line-height: 1.55;
 
     font-weight: var(--text-weight);
     letter-spacing: var(--fit);
