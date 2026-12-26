@@ -1,0 +1,79 @@
+---
+title: "VeloCloud: send traffic direct, by Gateway or by Hub?"
+description: "Three ways out of a branch, and four questions that help you choose one for each application."
+pubDatetime: 2026-12-25T02:00:00Z
+category: networking
+coverText: "BACKHAUL"
+tags: [velocloud, sd-wan, design]
+draft: true
+---
+
+import Figure from "@/components/mdx/Figure.astro";
+import diagram from "./_assets/sdwan-paths.svg";
+
+A branch with VeloCloud SD-WAN can send its internet traffic in three ways. You do
+not have to pick one for the whole site. You can choose per application.
+
+I have used this mix for a company in Indonesia, and it is running. The
+diagram here is a general example, not their network.
+
+<Figure
+  src={diagram}
+  alt="A branch with three paths: direct to the internet, through a gateway to the internet, and through a hub to a firewall and applications, then to the internet."
+  caption="Figure 1. Three ways out of a branch."
+/>
+
+## The three paths
+
+| Path              | Name in the business policy | Where the traffic goes                         |
+| ----------------- | --------------------------- | ---------------------------------------------- |
+| 1. Local breakout | Direct                      | From the branch straight to the internet       |
+| 2. Gateway        | Multi-Path                  | Through a VeloCloud Gateway, then the internet |
+| 3. Hub            | Internet Backhaul           | To your data center, then the internet         |
+
+A Gateway is a shared exit point in the SD-WAN service. A Hub is an Edge in your
+own data center, so the traffic can pass your own firewall or proxy.
+
+The Hub also carries traffic to internal applications. That is not Internet
+Backhaul, which is only for internet destinations. It uses the VPN between the
+branch and the Hub.
+
+## Four questions to choose
+
+1. **Must the traffic pass a central firewall or proxy?** If yes, use the Hub.
+2. **What is the application?** Internal applications go to the Hub. A trusted
+   cloud application can use the Gateway or go direct.
+3. **What kind of site is it?** A small branch without its own security is safer
+   behind the Hub. A site with local security can use more local breakout.
+4. **How good are the links?** Voice and video on unstable links are good
+   candidates for the Gateway, because the SD-WAN can manage the path up to there.
+   Direct traffic does not get this.
+
+Start with the first question. If security needs inspection, the other three do
+not change the answer.
+
+## An example policy
+
+| Traffic                   | Path    | Reason                        |
+| ------------------------- | ------- | ----------------------------- |
+| Internal applications     | Hub VPN | They are in the data center   |
+| General web browsing      | Hub     | Must pass the central proxy   |
+| Voice and video meetings  | Gateway | Sensitive to bad links        |
+| Trusted, low-risk updates | Direct  | No need to use Hub bandwidth  |
+
+## What to check in the design
+
+- **Hub capacity.** Backhaul traffic enters the data center and leaves again. Count
+  it in both directions.
+- **Return route.** The firewall must know the way back to the branch subnets.
+- **Hub failure.** Use more than one Hub, and test what happens when one is down.
+- **Conditional Backhaul.** This can move internet traffic to the Hub when the
+  branch loses its public link. The 6.4 guide says it cannot be used on an Edge
+  with VRRP.
+
+Names and options change between versions. I used the 6.4 guide here.
+
+## Sources
+
+- [Configure business policy (6.4)](https://www.arista.com/en/admin-guide-vc-6-4/sd-wan-6-4-configuring-business-policy)
+- [Configure device settings for profiles (6.4)](https://www.arista.com/en/admin-guide-vc-6-4/sd-wan-6-4-configure-device-settings-for-profiles)

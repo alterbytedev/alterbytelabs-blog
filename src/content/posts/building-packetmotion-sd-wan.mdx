@@ -1,0 +1,72 @@
+---
+title: "Building a small SD-WAN with WireGuard and BGP"
+description: "PacketMotion is my SD-WAN lab project for small businesses. What works, and what I have not proven yet."
+pubDatetime: 2026-12-25T01:00:00Z
+category: automation
+coverText: "SD-WAN LAB"
+tags: [packetmotion, wireguard, bgp, sd-wan]
+draft: true
+---
+
+import Figure from "@/components/mdx/Figure.astro";
+import diagram from "./_assets/packetmotion-lab.svg";
+
+Many small businesses in Indonesia connect their offices with normal internet from
+local ISPs. I am building PacketMotion for them: a small SD-WAN on Debian that uses
+open source parts.
+
+It is still a lab project. Do not use it in production.
+
+## How it is built
+
+<Figure
+  src={diagram}
+  alt="A controller sends settings over HTTPS to a hub and an edge. The hub and the edge connect directly with a WireGuard tunnel that has BGP inside."
+  caption="Figure 1. The controller manages, but customer traffic does not pass through it."
+/>
+
+- **Controller.** One Next.js application with the dashboard and the API, and a
+  PostgreSQL database.
+- **Agent.** One Go program on every Hub and Edge. It calls the controller over
+  HTTPS, so the controller does not need to open a connection to the site.
+- **Tunnel.** WireGuard, one tunnel for each pair of Hub and Edge.
+- **Routing.** FRR with eBGP inside the tunnel.
+
+## Four decisions
+
+**The controller is not in the traffic path.** In the lab, I blocked
+the connection to the controller and the tunnel still recovered.
+
+**No separate Go controller.** Next.js already serves the dashboard and the API. A
+second service means more to deploy and debug, and I have no proof yet that I need
+it.
+
+**The private key stays on the device.** The agent makes its own WireGuard key and
+sends only the public key to the controller.
+
+**A bad change goes back by itself.** If a network interface change is not confirmed
+in 60 seconds, the agent restores the old settings. This matters when the device is
+in another city.
+
+## What works and what does not yet
+
+| Part                                       | Status                   |
+| ------------------------------------------ | ------------------------ |
+| Dashboard, API and agent                   | Works in the lab         |
+| WireGuard tunnel between Hub and Edge      | Works in the lab         |
+| Tunnel after a reboot                      | Works in the lab         |
+| eBGP with FRR | Works in a virtual test network |
+| Traffic from one office LAN to another     | Written, not proven      |
+| Moving to another Hub when one fails       | Not proven               |
+| NAT, MTU and many sites                    | Not fully tested         |
+| EVPN                                       | Only an idea for later   |
+
+One lesson from this: "the agent received the settings" does not mean "the settings
+are applied", and that does not mean "the other side is reachable". PacketMotion
+treats these as different states.
+
+## Next step
+
+Next I want to prove traffic between two office LANs, then Hub failure. The code
+and the notes are on
+[GitHub](https://github.com/alterbytedev/packetmotion-sdwan).

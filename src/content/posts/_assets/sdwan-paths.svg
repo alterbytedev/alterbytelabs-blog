@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" font-family="monospace" font-size="24" text-anchor="middle">
+<rect width="680" height="440" fill="#f1f2f4"/>
+<path d="M110 180V60H480M180 220H260M420 220H480M110 260V360H260M420 360H480M560 320V260" fill="none" stroke="#000" stroke-width="2"/>
+<rect x="30" y="180" width="150" height="80" fill="#2478e0"/><text x="105" y="228" fill="#fff">branch</text>
+<text x="295" y="46" fill="#000">1 direct</text>
+<rect x="260" y="180" width="160" height="80" fill="#fff" stroke="#000" stroke-width="2"/><text x="340" y="228" fill="#000">2 gateway</text>
+<rect x="260" y="320" width="160" height="80" fill="#fff" stroke="#000" stroke-width="2"/><text x="340" y="368" fill="#000">3 hub</text>
+<rect x="480" y="30" width="170" height="230" fill="#fff" stroke="#000" stroke-width="2"/><text x="565" y="153" fill="#000">internet</text>
+<rect x="480" y="320" width="170" height="80" fill="#fff" stroke="#000" stroke-width="2"/><text x="565" y="353" fill="#000">firewall</text><text x="565" y="383" fill="#000">and apps</text>
+</svg>

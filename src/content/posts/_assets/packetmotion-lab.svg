@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" font-family="monospace" font-size="24" text-anchor="middle">
+<rect width="680" height="400" fill="#f1f2f4"/>
+<path d="M120 250V80H230M560 250V80H450" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M210 295H470" fill="none" stroke="#2478e0" stroke-width="6"/>
+<rect x="230" y="40" width="220" height="80" fill="#fff" stroke="#000" stroke-width="2"/><text x="340" y="88" fill="#000">controller</text>
+<text x="340" y="180" fill="#000">HTTPS, settings only</text>
+<rect x="30" y="250" width="180" height="90" fill="#fff" stroke="#000" stroke-width="2"/><text x="120" y="303" fill="#000">hub</text>
+<rect x="470" y="250" width="180" height="90" fill="#fff" stroke="#000" stroke-width="2"/><text x="560" y="303" fill="#000">edge</text>
+<text x="340" y="278" fill="#000">WireGuard</text><text x="340" y="330" fill="#000">BGP inside</text>
+</svg>
