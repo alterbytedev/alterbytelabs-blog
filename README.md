@@ -79,20 +79,14 @@ and ` ```bash file="name.sh" ` adds a file name.
 ## Checks and CI/CD
 
 Run `pnpm check` (lint, formatting, type check and build) before you push.
-There are no CI workflows in this repository. Once the Git repository is
-connected to Vercel, every push is built there: the production branch goes live,
-other branches get a preview. A type or build error fails the deployment.
+There are no CI workflows in this repository: Vercel builds every push. A type or
+build error fails the deployment, and the live site stays as it was.
 
-## Deploy on Vercel
+## Deploy
 
-1. Push this repository to a Git provider.
-2. In Vercel, choose **Add New → Project** and import it.
-3. Keep the detected Astro settings and deploy.
-
-No configuration file or environment variable is needed. The site address is
-read from Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (keep "Automatically expose
-System Environment Variables" on). On another host, set `site.url` in
-`astro-paper.config.ts`.
+The site runs on Vercel at https://blog.alterbytelabs.com. A push to `main` goes
+live; other branches get a preview. No environment variable is needed. To change
+the address, edit `url` in `astro-paper.config.ts`.
 
 Fonts are downloaded from Google Fonts while building and then served by your
 site, so the build needs network access.

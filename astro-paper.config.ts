@@ -1,13 +1,15 @@
 import { defineAstroPaperConfig } from "./src/types/config";
 
-// Vercel sets this at build time, so canonical URLs, RSS and the sitemap work
-// without any setup. With a custom domain it holds that domain.
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// Canonical URLs, RSS and the sitemap use this address. Vercel sets VERCEL in its
+// builds; local builds use localhost.
+const url = process.env.VERCEL
+  ? "https://blog.alterbytelabs.com/"
+  : "http://localhost:4321/";
 
 // The one place for the site name and other site-wide settings.
 export default defineAstroPaperConfig({
   site: {
-    url: vercelHost ? `https://${vercelHost}/` : "http://localhost:4321/",
+    url,
     title: "AlterByte Notes",
     description: "Notes on networking, security and automation.",
     author: "Rama",
