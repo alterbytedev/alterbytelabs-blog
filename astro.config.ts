@@ -101,5 +101,7 @@ export default defineConfig({
   },
   experimental: {
     svgOptimizer: svgoOptimizer(),
+    // Reuses post pages that did not change. See src/utils/getBuildKey.ts.
+    incrementalBuild: true,
   },
 });

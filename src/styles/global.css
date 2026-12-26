@@ -3,6 +3,11 @@
 @import "./typography.css";
 @import "rehype-callouts/theme/obsidian";
 
+/* Words in posts can look like class names ("underline"). Without this, a new post
+   could change the CSS file and force every page to be built again. */
+@source not "../content";
+@source not "../../*.md";
+
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @layer base {

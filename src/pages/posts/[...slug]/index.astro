@@ -6,6 +6,7 @@ import Footer from "@/components/Footer.astro";
 import Cover from "@/components/Cover.astro";
 import Datetime from "@/components/Datetime.astro";
 import RelatedPosts from "@/components/RelatedPosts.astro";
+import { getBuildKey } from "@/utils/getBuildKey";
 import { getPostSlug, getPostUrl } from "@/utils/getPostPaths";
 import { getRelatedPosts } from "@/utils/getRelatedPosts";
 import { getSortedPosts } from "@/utils/getSortedPosts";
@@ -19,10 +20,14 @@ export async function getStaticPaths() {
   const posts = await getCollection("posts");
   const sortedPosts = getSortedPosts(posts);
 
-  return sortedPosts.map(post => ({
-    params: { slug: getPostSlug(post.id, post.filePath) },
-    props: { post, related: getRelatedPosts(post, sortedPosts) },
-  }));
+  return sortedPosts.map(post => {
+    const related = getRelatedPosts(post, sortedPosts);
+    return {
+      params: { slug: getPostSlug(post.id, post.filePath) },
+      props: { post, related },
+      cacheKey: getBuildKey(post, ...related),
+    };
+  });
 }
 
 type Props = {
