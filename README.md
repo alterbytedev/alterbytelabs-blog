@@ -47,6 +47,12 @@ hyphens) appears in dots.
 
 A post dated in the future is not published until a build on or after that day.
 
+### AI index
+
+`/llms.txt` lists every post with its description, date, tags and a link to a plain
+Markdown version. The build updates it, so there is nothing to do for a new post. Give
+an AI tool that address and it can find the right post without searching.
+
 ### Components (MDX)
 
 ```mdx
@@ -66,15 +72,16 @@ and ` ```bash file="name.sh" ` adds a file name.
 
 ## Change the site
 
-| What                            | Where                        |
-| ------------------------------- | ---------------------------- |
-| Site name, description, author  | `astro-paper.config.ts`      |
-| Share links, social links       | `astro-paper.config.ts`      |
-| Topics, cover colours, patterns | `src/topics.ts`              |
-| Colours                         | `src/styles/theme.css`       |
-| Column width                    | `src/styles/global.css`      |
-| Fonts                           | `astro.config.ts`            |
-| About page                      | `src/content/pages/about.md` |
+| What                            | Where                                  |
+| ------------------------------- | -------------------------------------- |
+| Site name, description, author  | `astro-paper.config.ts`                |
+| Share links, social links       | `astro-paper.config.ts`                |
+| Topics, cover colours, patterns | `src/topics.ts`                        |
+| Logo, favicon                   | `src/assets/icons/Logo.svg`, `public/` |
+| Colours                         | `src/styles/theme.css`                 |
+| Column width                    | `src/styles/global.css`                |
+| Fonts                           | `astro.config.ts`                      |
+| About page                      | `src/content/pages/about.md`           |
 
 ## Checks and CI/CD
 
@@ -87,6 +94,10 @@ build error fails the deployment, and the live site stays as it was.
 The site runs on Vercel at https://blog.alterbytelabs.com. A push to `main` goes
 live; other branches get a preview. No environment variable is needed. To change
 the address, edit `url` in `astro-paper.config.ts`.
+
+A new post does not rebuild the old ones: Astro reuses unchanged post pages and share
+images from the build cache. A change to the design, the configuration or a
+dependency rebuilds everything. `pnpm astro build --force` ignores the cache.
 
 Fonts are downloaded from Google Fonts while building and then served by your
 site, so the build needs network access.

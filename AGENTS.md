@@ -138,6 +138,14 @@ the documentation ranges `192.0.2.0/24`, `198.51.100.0/24` and `203.0.113.0/24`.
   `src/styles/global.css`, article styles in `src/styles/typography.css`. Reuse
   those before adding new ones.
 - Lists use `Card.astro` and `PostList.astro`; do not build another.
+- Post pages are reused from the previous build when nothing they show has changed
+  (`src/utils/getBuildKey.ts`). If a post page starts to show other posts or data,
+  add them to its `cacheKey`, or readers see an old page.
+- `/llms.txt` lists every post for AI tools and `/posts/<slug>.md` is the plain
+  version. Both are made by the build. A new MDX component also needs a plain
+  version in `src/utils/postMarkdown.ts`.
+- The logo is `src/assets/icons/Logo.svg`: an A made of eight dots, one byte, with
+  one blue dot. `public/favicon.*` and `apple-touch-icon.png` use the same drawing.
 - Do not add analytics, trackers, secrets or third-party requests, and do not copy
   other sites' logos, artwork, fonts or text.
 - Update `README.md` and this file in the same change when they no longer match.
