@@ -131,6 +131,9 @@ the documentation ranges `192.0.2.0/24`, `198.51.100.0/24` and `203.0.113.0/24`.
 
 ## Change the site
 
+- Fonts are set in `astro.config.ts`: Inter Tight for text, Cascadia Code for
+  labels and code. Sizes and spacing follow measured values, so change them on
+  purpose, not by eye. The breakpoints are 768px and 1025px (`md`, `lg`).
 - Colours live in `src/styles/theme.css`, shared text styles in
   `src/styles/global.css`, article styles in `src/styles/typography.css`. Reuse
   those before adding new ones.
