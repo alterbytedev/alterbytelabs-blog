@@ -10,7 +10,7 @@ const url = process.env.VERCEL
 export default defineAstroPaperConfig({
   site: {
     url,
-    title: "AlterByte Notes",
+    title: "AlterByte Labs",
     description: "Notes on networking, security and automation.",
     author: "Rama",
     lang: "en",

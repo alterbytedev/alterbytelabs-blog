@@ -1,4 +1,4 @@
-# AlterByte Notes
+# AlterByte Labs
 
 A static blog about networking, security and automation, built with
 [Astro](https://astro.build/) and the
