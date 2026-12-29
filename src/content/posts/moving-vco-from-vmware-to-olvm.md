@@ -1,8 +1,8 @@
 ---
 title: "Moving a VeloCloud Orchestrator from VMware to OLVM"
 description: "Restoring the VM from backup did not work. A clean install and the built-in disaster recovery did."
-pubDatetime: 2026-12-25T04:00:00Z
-category: networking
+pubDatetime: 2025-11-13T01:00:00Z
+category: virtualization
 coverText: "VCO MOVE"
 tags: [velocloud, sd-wan, olvm, migration]
 draft: false

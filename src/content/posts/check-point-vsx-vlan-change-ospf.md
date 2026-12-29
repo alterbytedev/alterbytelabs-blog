@@ -1,7 +1,7 @@
 ---
 title: "OSPF stopped advertising a route after a VLAN ID change"
 description: "On Check Point VSX, editing the VLAN ID was not enough. Deleting and recreating the interface fixed it."
-pubDatetime: 2026-12-25T03:00:00Z
+pubDatetime: 2023-08-16T01:00:00Z
 category: security
 coverText: "VLAN SWAP"
 tags: [check-point, vsx, ospf, vlan]
@@ -65,6 +65,6 @@ a VLAN interface to another one. I did not test it for this case.
 
 ## Sources
 
-- [VLAN interfaces, Gaia R82.20](https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/VLAN-Interfaces.htm)
+- [VLAN interfaces, Gaia R81.20](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_Gaia_AdminGuide/Content/Topics-GAG/VLAN-Interfaces.htm)
 - [Interface definitions, VSX R81.20](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_VSX_AdminGuide/Content/Topics-VSXG/Working-with-Interface-Definitions.htm)
 - [OSPF monitoring, Gaia R81.20](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_Gaia_Advanced_Routing_AdminGuide/Content/Topics-GARG/OSPF-Monitoring.htm)

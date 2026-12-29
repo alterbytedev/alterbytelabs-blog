@@ -1,8 +1,8 @@
 ---
 title: "Read device status and logs from the Zabbix API"
 description: "Get device status, active problems, graphs and SLA from Zabbix 7.4 with read-only JSON requests."
-pubDatetime: 2026-12-29T01:00:00Z
-category: automation
+pubDatetime: 2026-03-18T01:00:00Z
+category: monitoring
 coverText: "ZABBIX API"
 tags: [zabbix, api, python, monitoring]
 draft: false

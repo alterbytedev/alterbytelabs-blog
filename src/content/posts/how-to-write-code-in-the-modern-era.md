@@ -2,7 +2,7 @@
 title: "How to write code in the modern era"
 description: "AI makes iteration much faster, but the hard parts are still there. What I learned building a business app with it."
 pubDatetime: 2026-12-29T01:00:00Z
-category: automation
+category: web development
 coverText: "GUARD RAILS"
 tags: [ai, coding, testing, architecture]
 draft: false
