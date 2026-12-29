@@ -18,10 +18,10 @@ The domain, IP address and IDs below are examples, not the real ones.
 
 Every request is an HTTP `POST` with a JSON body.
 
-| Where your app runs | Endpoint                                         |
-| ------------------- | ------------------------------------------------ |
-| Internet or cloud   | `https://zabbix.yourcompany.com/api_jsonrpc.php` |
-| Internal network    | `http://192.0.2.10:8080/api_jsonrpc.php`         |
+| Where your app runs | Endpoint                                     |
+| ------------------- | -------------------------------------------- |
+| Internet or cloud   | `https://zabbix.example.com/api_jsonrpc.php` |
+| Internal network    | `http://192.0.2.10:8080/api_jsonrpc.php`     |
 
 If you open the URL in a browser, you will not see data. The browser sends `GET`,
 and the API needs `POST`.
@@ -42,7 +42,7 @@ Keep the token in an environment variable on the server. Do not put it in code, 
 a URL or in the browser.
 
 ```bash
-export ZABBIX_URL="https://zabbix.yourcompany.com/api_jsonrpc.php"
+export ZABBIX_URL="https://zabbix.example.com/api_jsonrpc.php"
 export ZABBIX_TOKEN="your_token_here"
 ```
 
@@ -255,7 +255,7 @@ Then use `history.get` for detailed values:
     "output": ["clock", "value"],
     "itemids": ["<itemid>"],
     "history": 0,
-    "time_from": 1798527600,
+    "time_from": 1773792000,
     "sortfield": "clock",
     "sortorder": "ASC"
   }

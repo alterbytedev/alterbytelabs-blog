@@ -9,10 +9,10 @@ draft: false
 ---
 
 Ten years ago I wrote every line by hand. Today I iterate much faster, but the hard
-parts have not gone anywhere. I still have to understand the problem, design the
+parts are still there. I still have to understand the problem, design the
 architecture, find the cause of bugs and keep the code clean.
 
-The new risk is that mistakes can pile up as fast as AI writes.
+The new risk is that mistakes also grow as fast as AI writes.
 
 I learned this while building a SaaS starter template with Next.js: login, roles and
 permissions, multi-tenant, forms, data lists, activity logs, background jobs and a
@@ -33,8 +33,8 @@ AI can write the code. Deciding what is correct is still my job.
 
 ## The frustrating part and the fun part
 
-The most frustrating moments were when AI went wild. It hallucinates, and it can
-break a function that already works if we are not careful.
+The most frustrating moments were when AI made things up. It also broke a function
+that already worked when I was not careful.
 
 The most exciting part came after we found the best practices, rules and tests.
 
@@ -65,7 +65,7 @@ environment variables, cache, background jobs, deploy and rollback.
 - One command to run everything and one command to check it.
 - A generator for repeated work, such as a list with add, edit and delete.
 
-Early in the history, I have many commits that only change rule files, again and
+Early in the history, I made many commits that only change rule files, again and
 again, in several files for different tools. Keep one fact in one place and let every
 AI tool read the same source.
 
@@ -140,5 +140,3 @@ ask.
 - [ ] Build one clean example feature to copy.
 - [ ] Turn every bug into a test or a rule.
 - [ ] Check access, large data, phone and a real deploy before saying it is done.
-
-Guard rails are not there to limit AI. They let me trust it with more of the work.

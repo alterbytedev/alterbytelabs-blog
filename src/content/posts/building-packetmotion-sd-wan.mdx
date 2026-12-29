@@ -12,9 +12,11 @@ import Figure from "@/components/mdx/Figure.astro";
 import diagram from "./_assets/packetmotion-lab.svg";
 
 Many small businesses in Indonesia connect their offices with normal internet from
-local ISPs. I am building PacketMotion for them. The goal is an open source SD-WAN on Debian that can run on a VM or on hardware.
+local ISPs. I am building PacketMotion for them. The goal is an
+open source SD-WAN on Debian that can run on a VM or on hardware.
 
-It is still a lab project, and I have not tested it at a real site. Do not use it in production.
+It is still a lab project, and I have not tested it at a real site. Do not use it
+in production.
 
 ## How it is built
 
@@ -33,8 +35,9 @@ It is still a lab project, and I have not tested it at a real site. Do not use i
 
 ## Four decisions
 
-**The controller is not in the traffic path.** In the lab, I blocked
-the connection to the controller and the tunnel still recovered.
+**The controller is not in the traffic path.** If the controller is down, the
+sites should still talk to each other. In the lab, I blocked the connection to the
+controller and the tunnel still recovered.
 
 **No separate Go controller.** Next.js already serves the dashboard and the API. A
 second service means more to deploy and debug, and I have no proof yet that I need
@@ -67,6 +70,6 @@ treats these as different states.
 
 ## Next step
 
-Next I want to test what happens when a Hub fails. The code
-and the notes are on
+Next I want to test what happens when a Hub fails, because that is the part I
+trust the least today. The code and the notes are on
 [GitHub](https://github.com/alterbytedev/packetmotion-sdwan).

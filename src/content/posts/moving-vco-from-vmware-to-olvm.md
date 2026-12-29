@@ -11,6 +11,7 @@ draft: false
 A company in Indonesia was moving from VMware to Oracle Linux Virtualization
 Manager (OLVM). One of the VMs was the VeloCloud Orchestrator (VCO), which
 manages the whole SD-WAN. It already had a second VCO for disaster recovery (DR).
+Moving a VM is normally routine, but this one was the center of the SD-WAN.
 
 ## The first try: backup and restore
 
@@ -20,7 +21,8 @@ restored it on OLVM.
 
 The VM booted, but many services inside the VCO did not run properly. The VCO is a
 Linux server with many services on it. For example, port 443 was open, but the web
-service behind it did not work and showed many errors.
+service behind it did not work and showed many errors. The VM was running, yet the
+VCO was not usable.
 
 My guess is that something in the VCO was still tied to the old VM, such as a
 UUID or the hardware identity. I did not prove this, and I found no document that
@@ -29,7 +31,9 @@ confirms it. We stopped there and changed the plan.
 ## The plan that worked: replace the DR first
 
 A VCO pair already knows how to copy its data to a new standby. So we did not
-need to move the VM at all. We only needed a new, empty VCO on OLVM.
+need to move the VM at all. We only needed a new, empty VCO on OLVM, and the
+product would fill it with the data. This also meant we never had to trust a
+restored copy.
 
 1. Install a new VCO on OLVM.
 2. Copy the cloud-init settings from the old DR, so the new one gets the same IP
@@ -54,7 +58,8 @@ But there were two limits during the migration:
 - We could not make configuration changes.
 - Only one VCO was running, so there was no DR if it failed.
 
-Tell the team about this before you start, and plan no SD-WAN changes for that time.
+The week of waiting is the longest part, so tell the team about these limits
+before you start, and plan no SD-WAN changes for that time.
 
 ## What to check before you start
 

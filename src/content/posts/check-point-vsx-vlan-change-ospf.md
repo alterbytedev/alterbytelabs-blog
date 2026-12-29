@@ -9,8 +9,9 @@ draft: false
 ---
 
 We had to change the VLAN ID of one interface on a Check Point VSX virtual system.
-The subnet stayed the same. After the change, the core no longer received
-the route for that subnet through OSPF.
+The IP address and the subnet stayed the same, so I expected a quick change with
+no side effects. But after I saved it, the core no longer received the route for
+that subnet through OSPF.
 
 The numbers below are examples, not the real ones.
 
@@ -22,16 +23,16 @@ The numbers below are examples, not the real ones.
 
 ## What went wrong
 
-The first change edited the VLAN ID on the existing interface. It looked like a
-small change, because the IP address and subnet were the same. But the route was
-not advertised to the core.
+My first change was to edit the VLAN ID on the existing interface. It looked like
+a small change, because nothing else moved. The interface was up, but the route
+was not advertised to the core, and the subnet could not be reached through OSPF.
 
 ## The fix
 
 1. Delete the old VLAN interface.
 2. Create a new VLAN interface with the new VLAN ID and the same subnet.
 
-After that, the route was advertised to the core again.
+After I did this, the route was advertised to the core again.
 
 The Gaia guide says the same thing: you cannot change the VLAN ID of an existing
 VLAN interface. You must delete it and create a new one.
@@ -42,8 +43,9 @@ I only know that editing did not work and recreating did.
 ## Check it on your side
 
 Plan a maintenance window, because the subnet is down while the interface does not
-exist. Before you delete it, write down its settings, including OSPF and
-anything else that uses the interface name.
+exist. Before you delete it, write down all its settings, including OSPF and
+anything else that uses the interface name. It is easy to forget one of them when
+you build the new interface.
 
 On VSX, interfaces of a virtual system are normally managed from its object in
 SmartConsole, followed by a policy install. Do not add them by hand in Gaia.

@@ -14,8 +14,9 @@ import diagram from "./_assets/sdwan-paths.svg";
 A branch with VeloCloud SD-WAN can send its internet traffic in three ways. You do
 not have to pick one for the whole site. You can choose per application.
 
-I have used this mix for a company in Indonesia, and it is running. The
-diagram here is a general example, not their network.
+I have used this mix for a company in Indonesia, and it is running. Each path has
+a cost and a benefit, so the real question is which application should use which
+path. The diagram here is a general example, not their network.
 
 <Figure
   src={diagram}
@@ -50,7 +51,8 @@ branch and the Hub.
    Direct traffic does not get this.
 
 Start with the first question. If security needs inspection, the other three do
-not change the answer.
+not change the answer. The other questions only matter for traffic that is allowed
+to leave the branch without inspection.
 
 ## An example policy
 
@@ -64,7 +66,7 @@ not change the answer.
 ## What to check in the design
 
 - **Hub capacity.** Backhaul traffic enters the data center and leaves again. Count
-  it in both directions.
+  it in both directions, or the Hub link will be full sooner than you expect.
 - **Return route.** The firewall must know the way back to the branch subnets.
 - **Hub failure.** Use more than one Hub, and test what happens when one is down.
 - **Conditional Backhaul.** This can move internet traffic to the Hub when the
