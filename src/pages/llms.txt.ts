@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { TOPICS } from "@/topics";
+import { getCategories } from "@/topics";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { getPostAddress, getPostDate } from "@/utils/postMarkdown";
 import config from "@/config";
@@ -9,15 +9,15 @@ import config from "@/config";
 export const GET: APIRoute = async () => {
   const posts = getSortedPosts(await getCollection("posts"));
 
-  const sections = TOPICS.map(topic => {
+  const sections = getCategories(posts).map(topic => {
     const lines = posts
       .filter(({ data }) => data.category === topic)
       .map(post => {
         const { title, description, tags } = post.data;
         return `- [${title}](${getPostAddress(post, ".md")}): ${description} (${getPostDate(post)}; ${tags.join(", ")})`;
       });
-    return lines.length > 0 ? `## ${topic}\n\n${lines.join("\n")}\n` : "";
-  }).filter(Boolean);
+    return `## ${topic}\n\n${lines.join("\n")}\n`;
+  });
 
   return new Response(`# ${config.site.title}
 

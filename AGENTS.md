@@ -1,6 +1,6 @@
 # Agent guide
 
-A static blog in English about networking, security and automation (Astro +
+A static blog in English about networking, security and software (Astro +
 AstroPaper). `README.md` covers setup, configuration and deployment; this file
 covers how to write a post and change the site without breaking the style.
 
@@ -23,7 +23,7 @@ structure, title, category, tags and cover text without asking.
 title: "Catch an expiring TLS certificate before your users do"
 description: "Read a certificate's expiry date with Python and fail loudly when it is close."
 pubDatetime: 2026-12-25T09:00:00Z
-category: security # a topic from src/topics.ts
+category: security
 coverText: "EXPIRY"
 tags: [tls, python]
 ---
@@ -39,7 +39,7 @@ after that day.
 `src/components/Cover.astro` draws the cover at build time, so do not create or
 generate an image. You choose two things:
 
-- `category` sets the colour and pattern, both defined in `src/topics.ts`.
+- `category` sets the colour and pattern (see Category).
 - `coverText` is written in dots. Use one or two words, 12 characters at most,
   only A-Z, 0-9, spaces and hyphens. Four to nine characters look best.
 
@@ -49,14 +49,17 @@ Do not reuse the text of another post (`grep -rh coverText src/content/posts`).
 
 Set `hero` and `heroAlt` only when the author supplies an image.
 
-### New category
+### Category
 
-Use an existing category when it fits; tags cover the details. When a post really
-needs a new one, add it yourself and tell the author what you picked. Do not ask
-them to choose a colour or pattern.
+Use the topic an engineer would look for, one or two lowercase words, 16 characters at
+most: `networking`, `cloud`, `web development`, `linux`, `databases`. Any name works
+and nothing has to be added in the code. Reuse a name that exists
+(`grep -rh ^category src/content/posts`) before you make a new one; tags cover the
+details.
 
-Add one entry to `src/topics.ts`; the filter, labels and covers follow. Be
-creative with the drawing, but keep the look that makes this blog recognisable:
+`src/topics.ts` holds the covers of common categories. Any other name gets a colour and
+drawing made from the name. When a category has several posts, you can give it its own
+entry there. Be creative, but keep the look that makes this blog recognisable:
 
 - One flat, strong background colour, clearly different from the others, with
   `#fff` or `#000` ink, whichever reads better (contrast of at least 4:1). No gradients,
@@ -67,7 +70,13 @@ creative with the drawing, but keep the look that makes this blog recognisable:
 - `Cover.astro` adds the grid, line weight and dot letters. Leave those alone.
 - The drawing stays within `reach`, works at 2:1, and leaves
   the letters easy to read. Check a post page and the home page, light and dark.
-- The name is one short lowercase word.
+
+### Date
+
+`pubDatetime` is when the work happened, if the author said so. If not, pick a weekday
+between 2020 and today, and tell the author which one. It must make sense: later than
+the release of every product, version and document the post mentions, and not the date
+of another post.
 
 ### Voice
 

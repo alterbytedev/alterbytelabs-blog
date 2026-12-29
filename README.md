@@ -1,6 +1,6 @@
 # AlterByte Labs
 
-A static blog about networking, security and automation, built with
+A static blog about networking, security and software, built with
 [Astro](https://astro.build/) and the
 [AstroPaper](https://github.com/satnaing/astro-paper) theme (MIT, see
 [LICENSE](LICENSE)). No database, analytics or trackers.
@@ -31,7 +31,7 @@ file name becomes the address: `/posts/my-post`.
 title: "My post"
 description: "One or two sentences, shown under the title."
 pubDatetime: 2026-12-25T09:00:00Z
-category: networking # networking, security or automation
+category: networking # any topic, lowercase, 16 characters at most
 coverText: "VLANS" # one or two words for the cover, 12 characters at most
 tags: [vlan]
 # Optional:
@@ -72,16 +72,16 @@ and ` ```bash file="name.sh" ` adds a file name.
 
 ## Change the site
 
-| What                            | Where                                  |
-| ------------------------------- | -------------------------------------- |
-| Site name, description, author  | `astro-paper.config.ts`                |
-| Share links, social links       | `astro-paper.config.ts`                |
-| Topics, cover colours, patterns | `src/topics.ts`                        |
-| Logo, favicon                   | `src/assets/icons/Logo.svg`, `public/` |
-| Colours                         | `src/styles/theme.css`                 |
-| Column width                    | `src/styles/global.css`                |
-| Fonts                           | `astro.config.ts`                      |
-| About page                      | `src/content/pages/about.md`           |
+| What                           | Where                                  |
+| ------------------------------ | -------------------------------------- |
+| Site name, description, author | `astro-paper.config.ts`                |
+| Share links, social links      | `astro-paper.config.ts`                |
+| Cover colours and patterns     | `src/topics.ts`                        |
+| Logo, favicon                  | `src/assets/icons/Logo.svg`, `public/` |
+| Colours                        | `src/styles/theme.css`                 |
+| Column width                   | `src/styles/global.css`                |
+| Fonts                          | `astro.config.ts`                      |
+| About page                     | `src/content/pages/about.md`           |
 
 ## Checks and CI/CD
 

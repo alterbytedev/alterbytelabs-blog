@@ -2,7 +2,6 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
-import { TOPICS } from "@/topics";
 
 export const BLOG_PATH = "src/content/posts";
 
@@ -16,7 +15,14 @@ const posts = defineCollection({
       title: z.string(),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
-      category: z.enum(TOPICS),
+      // Any topic, such as "cloud" or "web development". Covers: src/topics.ts.
+      category: z
+        .string()
+        .max(16)
+        .regex(
+          /^[a-z0-9]+( [a-z0-9]+)*$/,
+          "Use lowercase letters, digits and single spaces"
+        ),
       tags: z.array(z.string()).default([]),
       // One or two words drawn in dots on the generated cover.
       coverText: z

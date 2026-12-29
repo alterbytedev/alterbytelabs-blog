@@ -11,7 +11,7 @@ export default defineAstroPaperConfig({
   site: {
     url,
     title: "AlterByte Labs",
-    description: "Notes on networking, security and automation.",
+    description: "Notes on networking, security and software.",
     author: "Rama",
     lang: "en",
     timezone: "UTC",

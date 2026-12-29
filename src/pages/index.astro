@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { TOPICS } from "@/topics";
+import { getCategories } from "@/topics";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -26,7 +26,7 @@ const columns = cards.length > 4 ? "lg:grid-cols-3" : "lg:grid-cols-2";
 const rows = posts.slice(CARDS, CARDS + config.posts.perIndex);
 const hasMore = posts.length > CARDS + rows.length;
 
-const filters = ["all", ...TOPICS];
+const filters = ["all", ...getCategories(posts)];
 ---
 
 <Layout>
@@ -42,7 +42,7 @@ const filters = ["all", ...TOPICS];
     <aside class="self-start font-mono lg:sticky lg:top-20">
       <fieldset
         id="topic-filter"
-        class="max-lg:border-foreground flex flex-wrap justify-between gap-x-3 gap-y-2 leading-[normal] max-lg:border max-lg:p-3 lg:flex-col"
+        class="max-lg:border-foreground grid grid-cols-2 gap-x-3 gap-y-2 leading-[normal] max-lg:border max-lg:p-3 sm:grid-cols-4 lg:grid-cols-1"
       >
         <legend class="mb-3 text-xs max-lg:sr-only">Filter by</legend>
         {
@@ -55,7 +55,12 @@ const filters = ["all", ...TOPICS];
                 checked={topic === "all"}
                 class="border-foreground checked:bg-foreground size-2 appearance-none rounded-full border"
               />
-              {topic}
+              {/* Short names are abbreviations: AI, VPN, AWS. */}
+              <span
+                class:list={{ uppercase: topic.length < 4 && topic !== "all" }}
+              >
+                {topic}
+              </span>
             </label>
           ))
         }
