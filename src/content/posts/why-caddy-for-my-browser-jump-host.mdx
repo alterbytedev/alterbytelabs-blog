@@ -1,0 +1,79 @@
+---
+title: "Why Omni Jumphost uses Caddy instead of Nginx"
+description: "One published port, a certificate even on a plain IP address, and a short config. Plus what I learned while building it."
+pubDatetime: 2026-12-31T01:00:00Z
+category: security
+coverText: "CADDY"
+tags: [caddy, nginx, jump-host, docker]
+draft: false
+---
+
+import Figure from "@/components/mdx/Figure.astro";
+import diagram from "./_assets/jumphost-caddy-architecture.svg";
+
+I am building Omni Jumphost, a jump host that runs in the browser: SSH, Telnet, RDP and file transfer, with no client to install. It needs HTTPS from the first start, also on a server that only has an IP address. That is why I put Caddy in front of it.
+
+It is still a technical test, not a product for production.
+
+## The architecture
+
+<Figure src={diagram} alt="The browser connects to Caddy, which passes requests to the web app or the gateway. The gateway reaches devices directly or through guacd." caption="Figure 1. Caddy is the only door into the jump host." />
+
+Caddy is the only container with a published port. The web app, database, gateway and guacd talk over Docker networks. The gateway does SSH itself and asks guacd for RDP.
+
+## Why Caddy fits here
+
+**It makes a certificate without a public domain.** Many jump hosts are opened by IP address inside a company. For `localhost` and IP addresses, [Caddy uses its own local CA](https://caddyserver.com/docs/automatic-https). The browser warns until it trusts that CA, but the traffic is encrypted.
+
+Nginx now has an [ACME module](https://nginx.org/en/docs/http/ngx_http_acme_module.html) for automatic certificates. But it has no built-in local CA, so I would have to add another tool for this case.
+
+**WebSocket works without extra lines.** Terminals and desktops run over WebSocket. [Caddy handles the upgrade by itself](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy). Nginx needs the [`Upgrade` and `Connection` headers](https://nginx.org/en/docs/http/websocket.html), and closes a silent connection after 60 seconds by default.
+
+**The config is short.** This is the main part, without the global options:
+
+```text file="Caddyfile"
+{$SITE_ADDRESS} {
+	log
+
+	# Only for the gateway, over the internal network
+	respond /api/sessions/redeem 404
+	respond /api/sessions/events 404
+	respond /api/sessions/record 404
+	respond /api/sessions/check 404
+
+	reverse_proxy /gateway gateway:3000
+	reverse_proxy /gateway/files gateway:3000
+	reverse_proxy app:3000
+}
+```
+
+The global options also replace the one-time session ticket in the access log with `REDACTED`.
+
+## What Caddy does not solve
+
+- Nginx can do this job too. I did not benchmark the two. In one test, the Caddy container used about 26 MB of memory.
+- By default, a [Caddy config reload closes WebSocket connections](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy). Plan changes when nobody is working, or set `stream_close_delay`.
+- If you already have an Nginx load balancer, keep it. It holds the certificate, and Caddy listens on plain HTTP behind it. Then you need the WebSocket headers and a long `proxy_read_timeout` in Nginx.
+
+## What I learned while building it
+
+**Test the risky parts first.** The official guacd 1.6.0 image was built on an Alpine, OpenSSL and FreeRDP version without support. A build with FreeRDP 3 hung on RDP. I had to build guacd from a newer, unreleased branch.
+
+**The default engine is not always the best one.** guacd only said "Aborted" when an SSH handshake failed. With `ssh2` in my own gateway, the page can say which algorithm does not match.
+
+**"Connected" must mean connected.** The page showed it before the host had accepted the password.
+
+**A slow upload can be a round trip problem.** It sent one 6 KB part per round trip. With 32 parts on the way, 1 MB took 4 seconds instead of 12.
+
+**A health check can cause the fault.** It connected to the VNC server without signing in. The server then banned that address, and every viewer came from the same one.
+
+**Read what a cleanup script deletes.** Removing an unused template feature also deleted the whole `services` folder, including the gateway.
+
+**A test container is not a real device.** RDP has connected to a real Windows machine. Old switches and routers are so far only simulated.
+
+## Sources
+
+- [Automatic HTTPS, Caddy](https://caddyserver.com/docs/automatic-https)
+- [reverse_proxy, Caddy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
+- [WebSocket proxying, nginx](https://nginx.org/en/docs/http/websocket.html)
+- [ngx_http_acme_module, nginx](https://nginx.org/en/docs/http/ngx_http_acme_module.html)
