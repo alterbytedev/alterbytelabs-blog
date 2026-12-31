@@ -10,10 +10,23 @@ draft: false
 
 import Figure from "@/components/mdx/Figure.astro";
 import diagram from "./_assets/jumphost-caddy-architecture.svg";
+import topology from "./_assets/jumphost-access-topology.svg";
 
-I am building Omni Jumphost, a jump host that runs in the browser. You sign in, click a host, and get SSH, Telnet, RDP or a web GUI. Nothing to install on your laptop.
+I am building Omni Jumphost, a jump host that runs in the browser. You sign in, click a host, and get SSH, Telnet, RDP or a web GUI.
 
 The web GUIs are one reason. Firewalls, switches and vCenter are often reachable only from the jump host's network. So Omni Jumphost can run a browser there and send only the picture to you.
+
+## How you reach the servers
+
+<Figure src={topology} alt="A laptop with only a browser connects over VPN into the company network, opens Omni Jumphost over HTTPS, and the jump host connects to servers, network devices and web GUIs." caption="Figure 1. From the browser to the devices, through the jump host." />
+
+1. Connect the company VPN to reach the network where the jump host is.
+2. Open the jump host in your browser and sign in.
+3. Click a host. The jump host makes the SSH, Telnet or RDP connection for you.
+
+There is no SSH or RDP client to install. Your laptop only needs the browser, plus the VPN access your company already uses.
+
+## What this post covers
 
 It is still a technical test, not a product for production. This post covers how it is put together, why Caddy sits in front, and what went wrong on the way.
 
@@ -25,7 +38,7 @@ The test is built on my own SaaS template, which already has sign-in and a datab
 
 ## The architecture
 
-<Figure src={diagram} alt="The browser connects to Caddy, which passes requests to the web app or the gateway. The gateway reaches devices directly or through guacd." caption="Figure 1. Caddy is the only door into the jump host." />
+<Figure src={diagram} alt="The browser connects to Caddy, which passes requests to the web app or the gateway. The gateway reaches devices directly or through guacd." caption="Figure 2. Caddy is the only door into the jump host." />
 
 | Part | Job |
 | --- | --- |
