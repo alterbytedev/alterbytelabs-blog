@@ -153,8 +153,9 @@ the documentation ranges `192.0.2.0/24`, `198.51.100.0/24` and `203.0.113.0/24`.
 - `/llms.txt` lists every post for AI tools and `/posts/<slug>.md` is the plain
   version. Both are made by the build. A new MDX component also needs a plain
   version in `src/utils/postMarkdown.ts`.
-- The logo is `src/assets/icons/Logo.svg`: an A made of eight dots, one byte, with
-  one blue dot. `public/favicon.*` and `apple-touch-icon.png` use the same drawing.
+- The logo is `src/assets/icons/Logo.svg`: the AlterByte A mark, from the official
+  logo pack. `public/favicon.*` and `apple-touch-icon.png` come from the same pack
+  (white on black). Take new versions from the pack, do not redraw them.
 - Do not add analytics, trackers, secrets or third-party requests, and do not copy
   other sites' logos, artwork, fonts or text.
 - Update `README.md` and this file in the same change when they no longer match.
