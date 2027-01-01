@@ -167,4 +167,5 @@ the documentation ranges `192.0.2.0/24`, `198.51.100.0/24` and `203.0.113.0/24`.
 - Run the dev server in the background: `pnpm astro dev --background`, then
   `pnpm astro dev status`, `logs` or `stop`.
 - Work on a branch with small commits. Merge, push or deploy only when the author
-  asks. There are no GitHub Actions, by choice.
+  asks. The only GitHub Action is `.github/workflows/deploy.yml`, which publishes to
+  GitHub Pages. Do not add others without the author asking.

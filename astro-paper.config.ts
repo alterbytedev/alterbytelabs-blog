@@ -1,8 +1,8 @@
 import { defineAstroPaperConfig } from "./src/types/config";
 
-// Canonical URLs, RSS and the sitemap use this address. Vercel sets VERCEL in its
-// builds; local builds use localhost.
-const url = process.env.VERCEL
+// Canonical URLs, RSS and the sitemap use this address. GitHub Actions sets
+// GITHUB_ACTIONS in its builds; local builds use localhost.
+const url = process.env.GITHUB_ACTIONS
   ? "https://blog.alterbytelabs.com/"
   : "http://localhost:4321/";
 

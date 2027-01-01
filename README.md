@@ -86,14 +86,19 @@ and ` ```bash file="name.sh" ` adds a file name.
 ## Checks and CI/CD
 
 Run `pnpm check` (lint, formatting, type check and build) before you push.
-There are no CI workflows in this repository: Vercel builds every push. A type or
-build error fails the deployment, and the live site stays as it was.
+One workflow, `.github/workflows/deploy.yml`, runs `pnpm check` on every push to
+`main` and publishes the result. A type or build error fails the run, and the live
+site stays as it was.
 
 ## Deploy
 
-The site runs on Vercel at https://blog.alterbytelabs.com. A push to `main` goes
-live; other branches get a preview. No environment variable is needed. To change
-the address, edit `url` in `astro-paper.config.ts`.
+The site runs on GitHub Pages at https://blog.alterbytelabs.com. A push to `main`
+goes live; other branches are not published. No environment variable is needed.
+To change the address, edit `url` in `astro-paper.config.ts` and `public/CNAME`.
+
+One-time setup: in the repository, open Settings, Pages, and set Source to
+GitHub Actions. Point the DNS record `blog` (CNAME) to `alterbytedev.github.io`,
+then turn on Enforce HTTPS.
 
 A new post does not rebuild the old ones: Astro reuses unchanged post pages and share
 images from the build cache. A change to the design, the configuration or a
