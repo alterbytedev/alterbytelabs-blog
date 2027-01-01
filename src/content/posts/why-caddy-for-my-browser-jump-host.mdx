@@ -2,6 +2,7 @@
 title: "Why Omni Jumphost uses Caddy instead of Nginx"
 description: "How Omni Jumphost is put together, why Caddy sits in front of it, and what went wrong while building it."
 pubDatetime: 2026-12-31T01:00:00Z
+modDatetime: 2027-01-01T01:00:00Z
 category: security
 coverText: "CADDY"
 tags: [caddy, nginx, jump-host, docker]
@@ -28,13 +29,43 @@ There is no SSH or RDP client to install. Your laptop only needs the browser, pl
 
 ## What this post covers
 
-It is still a technical test, not a product for production. This post covers how it is put together, why Caddy sits in front, and what went wrong on the way.
+Omni Jumphost 1.0.0 came out on 1 January 2027. This post explains how it is built, what M0 was, what guacd does, how the parts talk to each other, why Caddy sits in front, and what went wrong on the way.
 
-## Start with a technical test
+## What it is built with
 
-Before building the product, I did a technical test to answer the risky questions first. Can it talk to old switches? Can a browser run safely in a container?
+| Part | Built with |
+| --- | --- |
+| Web app | Next.js 16, React 19 and TypeScript, with PostgreSQL and Prisma |
+| Terminal in the browser | `xterm.js` |
+| Gateway | Node.js, with `ssh2` for SSH and `ws` for WebSocket |
+| RDP and VNC | guacd, from Apache Guacamole, built by me |
+| Browsers on the jump host | Chromium in a container, started by a small runner service |
+| Front door | Caddy |
+| Everything together | Docker Compose, with every image and version pinned |
 
-The test is built on my own SaaS template, which already has sign-in and a database. That template installs behind Nginx. For the jump host, I put Caddy inside the Docker stack instead.
+The web app comes from my own SaaS template, which already has sign-in, roles and a database. The terminal and the gateway are new code for this project.
+
+## What M0 was
+
+I split the work into milestones. M0 is the first one, a technical test. It is throwaway code, and its only job is to answer the risky questions before I build any screens.
+
+The release plan has eight questions for M0. Here are three of them:
+
+- Do old switches and routers connect over SSH?
+- Does Chromium keep its sandbox in a container without root?
+- Can the gateway see the name and size of each file that passes?
+
+M0 runs through the steps one at a time: SSH, old devices, RDP, file names, a web GUI, and file transfer clients. Each answer changes the plan. For example, M0 showed that SSH should not go through guacd, which is why the gateway does it itself. You can read that below.
+
+After M0, each milestone gives something usable: first SSH, then sessions and sharing, then RDP and files.
+
+## What guacd does
+
+guacd is the daemon of Apache Guacamole. It speaks the remote desktop protocols, so the browser does not have to. The gateway sends it the login for one session. guacd connects to the Windows server or the VNC screen, and sends back drawing instructions, which the browser paints in a canvas.
+
+In Omni Jumphost, guacd carries two things: RDP to Windows, and the VNC screen of the browsers on the jump host. It publishes no port. Only the gateway can reach it, over an internal network.
+
+SSH does not use guacd. More about that further down.
 
 ## The architecture
 
@@ -44,12 +75,29 @@ The test is built on my own SaaS template, which already has sign-in and a datab
 | --- | --- |
 | Caddy | HTTPS, and the only published port |
 | Web app | Sign-in, hosts, access and audit log |
-| Gateway | Carries the sessions and files |
-| guacd | The Apache Guacamole daemon, for RDP and VNC |
-| Runner | Starts and removes the browsers |
+| Gateway | Carries the sessions and files. It does SSH, Telnet and SCP itself |
+| guacd | RDP, and the VNC screen of the browsers |
+| Runner | Starts and removes the browsers. It is the only service with the Docker socket |
 | PostgreSQL | The database |
 
 The web app and the gateway are separate on purpose. A terminal or desktop needs a long WebSocket connection, and the web app only serves pages and requests.
+
+## How the parts talk
+
+Each part is on its own Docker network, and most of these networks are internal. They have no way out to the internet.
+
+| Who talks to whom | How |
+| --- | --- |
+| Browser to Caddy | HTTPS and WebSocket, on the one published port |
+| Caddy to the web app and the gateway | Plain HTTP, on an internal network |
+| Gateway to the web app | Signed requests, to trade a ticket for a host's settings |
+| Gateway to guacd | The Guacamole protocol, on an internal network |
+| Web app to the database | A separate internal network, and only the web app is on it |
+| Web app and gateway to the runner | Requests signed with a shared secret |
+| guacd to a browser's screen | VNC, on an internal network |
+| Gateway and guacd to the servers | On a network that can reach your devices |
+
+The browsers are on a network of their own. Their only way out is a gate that opens every address except the jump host itself, its Docker networks and the cloud metadata address. So a web GUI opened from the jump host cannot be used to reach the jump host.
 
 ## What happens when you click Connect
 
@@ -109,7 +157,7 @@ In that last setup, set `SITE_ADDRESS` to an `http://` address. Without it, you 
 
 ### guacd was not enough for SSH
 
-My first plan was to let guacd handle SSH too. But the official 1.6.0 image was built on Alpine, OpenSSL and FreeRDP versions without support. My own build with FreeRDP 3 hung on RDP, so I had to build a newer, unreleased branch.
+This is the M0 answer I mentioned above. My first plan was to let guacd handle SSH too. But the official 1.6.0 image was built on Alpine, OpenSSL and FreeRDP versions without support. My own build with FreeRDP 3 hung on RDP, so I had to build a newer, unreleased branch.
 
 For SSH, guacd only said "Aborted. See logs." when a handshake failed. It also failed with a DSA host key, which old devices may have. I moved SSH into my gateway with the `ssh2` library. Now the page can say which algorithm does not match.
 
@@ -131,9 +179,9 @@ I removed an unused feature of the template with its own script. It deleted the 
 
 ## Where it stands
 
-RDP has connected to a real Windows machine. Old switches and routers are so far only test containers, and a test container is not a real device.
+Version 1.0.0 has SSH, Telnet and RDP in the browser, file transfer over SCP, SFTP and SMB, browsers on the jump host, access per person or group, and recordings. It installs with one script on Debian 13.
 
-TFTP and the temporary file server are not built yet. Neither is the change record I plan for later: what changed on the device, who did it, and why.
+Most of my tests ran on test containers, and a test container is not a real device. Old switches and routers are the part I want to see on real hardware. TFTP and the temporary file server are not in 1.0.0. Neither is the change record I plan for later: what changed on the device, who did it, and why.
 
 ## Sources
 
