@@ -1,6 +1,6 @@
 ---
 title: "How Omni Jumphost works, and why it uses Caddy"
-description: "How Omni Jumphost is built, what M0 and guacd are, how the parts talk to each other, and why Caddy sits in front."
+description: "How Omni Jumphost is built, what guacd does, how the parts talk to each other, and why Caddy sits in front."
 pubDatetime: 2026-12-31T01:00:00Z
 modDatetime: 2027-01-01T01:00:00Z
 category: security
@@ -29,7 +29,7 @@ There is no SSH or RDP client to install. Your laptop only needs the browser, pl
 
 ## What this post covers
 
-Omni Jumphost 1.0.0 came out on 1 January 2027. This post explains how it is built, what M0 was, what guacd does, how the parts talk to each other, why Caddy sits in front, and what went wrong on the way.
+Omni Jumphost 1.0.0 came out on 1 January 2027. This post explains how it is built, what guacd does, how the parts talk to each other, why Caddy sits in front, and what went wrong on the way.
 
 ## What it is built with
 
@@ -45,27 +45,13 @@ Omni Jumphost 1.0.0 came out on 1 January 2027. This post explains how it is bui
 
 The web app comes from my own SaaS template, which already has sign-in, roles and a database. The terminal and the gateway are new code for this project.
 
-## What M0 was
-
-I split the work into milestones. M0 is the first one, a technical test. It is throwaway code, and its only job is to answer the risky questions before I build any screens.
-
-The release plan has eight questions for M0. Here are three of them:
-
-- Do old switches and routers connect over SSH?
-- Does Chromium keep its sandbox in a container without root?
-- Can the gateway see the name and size of each file that passes?
-
-M0 runs through the steps one at a time: SSH, old devices, RDP, file names, a web GUI, and file transfer clients. Each answer changes the plan. For example, M0 showed that SSH should not go through guacd, which is why the gateway does it itself. You can read that below.
-
-After M0, each milestone gives something usable: first SSH, then sessions and sharing, then RDP and files.
-
 ## What guacd does
 
 guacd is the daemon of Apache Guacamole. It speaks the remote desktop protocols, so the browser does not have to. The gateway sends it the login for one session. guacd connects to the Windows server or the VNC screen, and sends back drawing instructions, which the browser paints in a canvas.
 
 In Omni Jumphost, guacd carries two things: RDP to Windows, and the VNC screen of the browsers on the jump host. It publishes no port. Only the gateway can reach it, over an internal network.
 
-SSH does not use guacd. More about that further down.
+SSH does not use guacd. The gateway does SSH itself, and the reason is further down.
 
 ## The architecture
 
@@ -157,7 +143,7 @@ In that last setup, set `SITE_ADDRESS` to an `http://` address. Without it, you 
 
 ### guacd was not enough for SSH
 
-This is the M0 answer I mentioned above. My first plan was to let guacd handle SSH too. But the official 1.6.0 image was built on Alpine, OpenSSL and FreeRDP versions without support. My own build with FreeRDP 3 hung on RDP, so I had to build a newer, unreleased branch.
+My first plan was to let guacd handle SSH too. But the official 1.6.0 image was built on Alpine, OpenSSL and FreeRDP versions without support. My own build with FreeRDP 3 hung on RDP, so I had to build a newer, unreleased branch.
 
 For SSH, guacd only said "Aborted. See logs." when a handshake failed. It also failed with a DSA host key, which old devices may have. I moved SSH into my gateway with the `ssh2` library. Now the page can say which algorithm does not match.
 
